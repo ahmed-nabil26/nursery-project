@@ -149,6 +149,11 @@ details summary{cursor:pointer;font-weight:700;font-size:14px}
 <section class="tiles" id="tiles"></section>
 
 <section class="grid">
+  <div class="card wide">
+    <h2>تفصيل رأس المال المطلوب للبداية</h2>
+    <div class="sub">بنود التأسيس، وبعدها تشغيل كل شهر لحد ما الإيراد يغطي المصاريف</div>
+    <div class="plots" id="capX"></div>
+  </div>
   <div class="card">
     <h2>صافي ربحنا السنوي</h2>
     <div class="sub">بعد كل المصاريف والضرائب، والسنة الأولى بعد خصم التأسيس</div>
@@ -217,7 +222,10 @@ const CAP = 120;
 const PLAN = y => y===1 ? [.30,.80] : y===2 ? [.70,.90] : [.90,1.00];
 const FIXED = [['الإيجار',70000],['كهرباء ومياه وإنترنت',20000],['مستلزمات ونظافة',20000],
                ['صيانة وتجديد ألعاب',5000],['تسويق',6000],['محاسب وإقرارات',8000]];
-const LEVY = 8500, SETUP = {a:140000, b:30000};
+const LEVY = 8500;
+const SETUP_ITEMS = {a:[['سجل المستثمر الأجنبي',30000],['طاولات وكراسي وألعاب وكتب',20000],['توضيبات داخلية',10000],['دفاع مدني ومكتب هندسي (تقدير)',80000]],
+                     b:[['طاولات وكراسي وألعاب وكتب',20000],['توضيبات داخلية',10000]]};
+const SETUP = {a:SETUP_ITEMS.a.reduce((s,r)=>s+r[1],0), b:SETUP_ITEMS.b.reduce((s,r)=>s+r[1],0)};
 const NAME = {a:'الطريقة الأولى', b:'الطريقة الثانية'};
 const teachers = n => Math.ceil(Math.min(n,60)/10) + Math.ceil(Math.max(n-60,0)/15);
 
@@ -259,21 +267,22 @@ function run(path, occ, fee, risk){
 /* رأس المال المطلوب للبداية = التأسيس + أقصى عجز تشغيل تراكمي (شهر بشهر، قبل الضريبة والزكاة ونصيب صاحب الترخيص) */
 function capital(path, occ, fee){
   const fixedM = (FIXED.reduce((s,r)=>s+r[1],0) + LEVY) / 12;
-  let cum=0, low=0;
+  let cum=0, low=0, lowAt=0; const months=[];
   for(let y=1;y<=10;y++){
     const f = Math.pow(1.1, Math.floor((y-1)/2));
     const yearly = path==='a' ? (y>1?2000:0) : 13000;
     PLAN(y).forEach((o,i)=>{
       const n = Math.min(CAP, Math.round(CAP*o*occ/100)), t = teachers(n);
       const saudi=(5000+t*4500+2000)*f, exp=2000*f;
-      const cost = saudi*1.1175 + exp*1.02 + fixedM + yearly/12;
+      const staff = saudi*1.1175 + exp*1.02, other = fixedM + yearly/12, cost = staff + other;
       for(let m=0;m<6;m++){
         const gross = (y===1&&i===0&&m===0) ? 0 : n*fee;
-        cum += gross*100/115 - cost; if(cum<low) low=cum;
+        cum += gross*100/115 - cost; months.push({kids:n, net:gross*100/115, staff, other, diff:gross*100/115-cost, cum});
+        if(cum<low){ low=cum; lowAt=months.length; }
       }
     });
   }
-  return {setup:SETUP[path], working:-low, total:SETUP[path]-low};
+  return {setup:SETUP[path], working:-low, total:SETUP[path]-low, months:months.slice(0,lowAt), lowAt};
 }
 function breakeven(path, fee){
   // أقل عدد أطفال يفضل المشروع كسبان عنده وعند أي عدد أكبر منه
@@ -404,6 +413,8 @@ function render(){
   $('state').className='state'+(changed?' changed':'');
   $('state').innerHTML=changed?'<b>أرقام معدّلة</b> عن الحساب الأصلي (إشغال 100%، 1,200 ريال للطفل، مخاطرة 0%).':'<b>الحساب الأصلي</b>: إشغال 100% من الخطة، 1,200 ريال للطفل شهريًا، مخاطرة 0%.';
 
+  const cell=v=>`<td class="x${v<0?' neg':''}">${fmt(v)}</td>`;
+
   // الكروت
   const payback=r=>{const i=r.findIndex(x=>x.cum>=0); return i<0?'بعد 10 سنين':'السنة '+(i+1);};
   const be=p=>{const n=breakeven(p,S.fee); return n==null?'أكثر من 120':n+' طفل';};
@@ -417,6 +428,22 @@ function render(){
            ['نقطة التعادل',p=>be(p),0]];
   $('tiles').innerHTML=T.map(([k,f,sg,sub])=>`<div class="tile${paths.length===1?' one':''}"><div class="k">${k}</div>`+
     paths.map(p=>`<div class="row"><i style="background:${col[p]}"></i><span class="n${sg&&sg(p)<0?' neg':''}">${f(p)}</span>${sub?`<small>${sub(p)}</small>`:''}</div>`).join('')+`</div>`).join('');
+
+  // جدول تفصيل رأس المال
+  const X=$('capX'); X.className='plots'+(paths.length>1?' two':''); X.innerHTML='';
+  paths.forEach(p=>{ const k=K[p], shown=k.months.slice(0,24);
+    const d=document.createElement('div'); d.className='plot';
+    d.innerHTML=`<div class="cap"><i style="background:${col[p]}"></i>${NAME[p]}</div><div class="scroll"><table style="min-width:0">`+
+      `<tr><th colspan="2">أولًا: التأسيس (مرة واحدة)</th></tr>`+
+      SETUP_ITEMS[p].map(r=>`<tr><td>${r[0]}</td>${cell(r[1])}</tr>`).join('')+
+      `<tr class="sum"><td>إجمالي التأسيس</td>${cell(k.setup)}</tr></table></div>`+
+      `<div class="scroll"><table style="min-width:430px"><tr><th colspan="6">ثانيًا: تشغيل الشهور الأولى لحد ما الإيراد يغطي المصاريف</th></tr>`+
+      `<tr><th>الشهر</th><th>الأطفال</th><th>صافي الإيراد</th><th>رواتب وتأمينات</th><th>مصاريف أخرى</th><th>فرق الشهر</th></tr>`+
+      (shown.length?shown.map((m,i)=>`<tr><td>${i+1}</td><td>${m.kids}</td>${cell(m.net)}${cell(m.staff)}${cell(m.other)}${cell(m.diff)}</tr>`).join(''):`<tr><td colspan="6">مفيش عجز تشغيل: الإيراد مغطي المصاريف من أول شهر.</td></tr>`)+
+      (k.months.length>24?`<tr><td colspan="6">العجز مستمر لحد الشهر ${k.lowAt}، والمعروض أول 24 شهر بس.</td></tr>`:'')+
+      `</table></div><div class="scroll"><table style="min-width:0"><tr class="sum"><td>إجمالي عجز التشغيل</td>${cell(-k.working)}</tr></table></div>`+
+      `<div class="scroll"><table style="min-width:0"><tr class="sum"><td style="white-space:normal">رأس المال المطلوب للبداية</td>${cell(k.total)}</tr></table></div>`;
+    X.appendChild(d); });
 
   // أ: الربح السنوي  ب: التراكمي
   const sr=k=>paths.map(p=>({name:nm(p),color:col[p],values:R[p].map(r=>r[k])}));
@@ -461,7 +488,6 @@ function render(){
   colChart($('chF'),{cats:half,catTitle:i=>'السنة '+any[Math.floor(i/2)].y+' - النصف '+(i%2?'الثاني':'الأول'),values:kids,color:css('--neutral'),unit:'عدد الأطفال'});
 
   // الجدول
-  const cell=v=>`<td class="x${v<0?' neg':''}">${fmt(v)}</td>`;
   $('tbl').innerHTML='<tr><th>السنة</th><th>الأطفال (نصف أول / ثاني)</th><th>الإيراد المحصّل</th>'+
     paths.map(p=>`<th>صافي ${NAME[p]}</th><th>تراكمي ${NAME[p]}</th>`).join('')+'</tr>'+
     any.map((r,i)=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}`+paths.map(p=>cell(R[p][i].cash)+cell(R[p][i].cum)).join('')+'</tr>').join('')+

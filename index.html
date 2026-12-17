@@ -66,11 +66,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
 .tiles{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
 .tile .k{font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.tile .row{display:flex;align-items:baseline;gap:7px;line-height:1.5}
+.tile .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;line-height:1.5}
 .tile .row i{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
 .tile .row .n{font-size:20px;font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .tile .row .n.neg{color:var(--hit-ink)}
-.tile .row small{font-size:11px;color:var(--muted)}
+.tile .row small{font-size:11px;color:var(--muted);flex-basis:100%;margin-bottom:4px}
 .tile.one .row .n{font-size:24px}
 
 /* الشارتات */
@@ -196,6 +196,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px}
         <li><b>الرواتب:</b> مديرة 5,000، مدرسة 4,500، عاملة وحارس 4,000 للاتنين، وزيادة 10% كل سنتين. مدرسة لكل 10 أطفال لحد 60 طفل، وبعدها مدرسة لكل 15.</li>
         <li><b>التأمينات الاجتماعية:</b> 11.75% على السعوديين و2% على العاملة الوافدة، مع 8,500 ريال سنويًا مقابل مالي ورخصة عمل للعاملة. النسبة للمشتركين الجدد ممكن تكون أعلى.</li>
         <li><b>المصاريف الثابتة سنويًا:</b> إيجار 70,000، كهرباء ومياه وإنترنت 20,000، مستلزمات ونظافة 20,000، صيانة 5,000، تسويق 6,000، محاسب 8,000. التسويق والمحاسب تقدير.</li>
+        <li><b>رأس المال المطلوب للبداية:</b> تكلفة التأسيس + أقصى عجز تشغيل تراكمي محسوب شهر بشهر لحد ما الإيراد يغطي المصاريف (قبل الضريبة والزكاة ونصيب صاحب الترخيص). المصاريف السنوية موزعة على 12 شهر، فلو الإيجار بيتدفع مقدّم لسنة أو 6 شهور، المبلغ المطلوب يزيد بقيمة المقدّم. مفيش احتياطي طوارئ.</li>
         <li><b>القيمة المضافة:</b> 15% ومحسوبة على إن رسم الطفل شامل الضريبة.</li>
         <li><b>الطريقة الأولى:</b> تأسيس 140,000 (سجل 30,000، أثاث 20,000، توضيبات 10,000، دفاع مدني ومكتب هندسي 80,000 تقدير). تجديد السجل 2,000 سنويًا. ضريبة دخل 20%.</li>
         <li><b>الطريقة الثانية:</b> تأسيس 30,000 (أثاث وتوضيبات). رسوم الجمعية 13,000 سنويًا. زكاة 2.5% من صافي الربح للتبسيط. 15% من الصافي لصاحب الترخيص.</li>
@@ -254,6 +255,25 @@ function run(path, occ, fee, risk){
     cum += r.cash; r.cum = cum; rows.push(r);
   }
   return rows;
+}
+/* رأس المال المطلوب للبداية = التأسيس + أقصى عجز تشغيل تراكمي (شهر بشهر، قبل الضريبة والزكاة ونصيب صاحب الترخيص) */
+function capital(path, occ, fee){
+  const fixedM = (FIXED.reduce((s,r)=>s+r[1],0) + LEVY) / 12;
+  let cum=0, low=0;
+  for(let y=1;y<=10;y++){
+    const f = Math.pow(1.1, Math.floor((y-1)/2));
+    const yearly = path==='a' ? (y>1?2000:0) : 13000;
+    PLAN(y).forEach((o,i)=>{
+      const n = Math.min(CAP, Math.round(CAP*o*occ/100)), t = teachers(n);
+      const saudi=(5000+t*4500+2000)*f, exp=2000*f;
+      const cost = saudi*1.1175 + exp*1.02 + fixedM + yearly/12;
+      for(let m=0;m<6;m++){
+        const gross = (y===1&&i===0&&m===0) ? 0 : n*fee;
+        cum += gross*100/115 - cost; if(cum<low) low=cum;
+      }
+    });
+  }
+  return {setup:SETUP[path], working:-low, total:SETUP[path]-low};
 }
 function breakeven(path, fee){
   // أقل عدد أطفال يفضل المشروع كسبان عنده وعند أي عدد أكبر منه
@@ -387,14 +407,16 @@ function render(){
   // الكروت
   const payback=r=>{const i=r.findIndex(x=>x.cum>=0); return i<0?'بعد 10 سنين':'السنة '+(i+1);};
   const be=p=>{const n=breakeven(p,S.fee); return n==null?'أكثر من 120':n+' طفل';};
-  const T=[['تكلفة التأسيس',p=>fmt(SETUP[p]),0],
+  const K={}; paths.forEach(p=>K[p]=capital(p,S.occ,S.fee));
+  const T=[['رأس المال المطلوب للبداية',p=>fmt(K[p].total),0,p=>'تأسيس '+fmt(K[p].setup)+' + تشغيل '+fmt(K[p].working)],
+           ['تكلفة التأسيس',p=>fmt(SETUP[p]),0],
            ['صافي السنة الأولى',p=>fmt(R[p][0].cash),p=>R[p][0].cash],
            ['التراكمي بعد 5 سنين',p=>fmt(R[p][4].cum),p=>R[p][4].cum],
            ['التراكمي بعد 10 سنين',p=>fmt(R[p][9].cum),p=>R[p][9].cum],
            ['استرداد التأسيس',p=>payback(R[p]),0],
            ['نقطة التعادل',p=>be(p),0]];
-  $('tiles').innerHTML=T.map(([k,f,sg])=>`<div class="tile${paths.length===1?' one':''}"><div class="k">${k}</div>`+
-    paths.map(p=>`<div class="row"><i style="background:${col[p]}"></i><span class="n${sg&&sg(p)<0?' neg':''}">${f(p)}</span></div>`).join('')+`</div>`).join('');
+  $('tiles').innerHTML=T.map(([k,f,sg,sub])=>`<div class="tile${paths.length===1?' one':''}"><div class="k">${k}</div>`+
+    paths.map(p=>`<div class="row"><i style="background:${col[p]}"></i><span class="n${sg&&sg(p)<0?' neg':''}">${f(p)}</span>${sub?`<small>${sub(p)}</small>`:''}</div>`).join('')+`</div>`).join('');
 
   // أ: الربح السنوي  ب: التراكمي
   const sr=k=>paths.map(p=>({name:nm(p),color:col[p],values:R[p].map(r=>r[k])}));

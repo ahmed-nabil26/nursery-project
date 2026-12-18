@@ -202,7 +202,7 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
       <span>الطريقة</span>
       <div class="chips">
         <button class="chip a on" id="pA" aria-pressed="true"><i></i>الأولى</button>
-        <button class="chip b on" id="pB" aria-pressed="true"><i></i>الثانية</button>
+        <button class="chip b" id="pB" aria-pressed="false"><i></i>الثانية</button>
       </div>
     </div>
     <label class="fld">
@@ -301,7 +301,7 @@ const PDEF = {
   fee:1200, cap:120, free:1, o11:30, o12:80, o21:70, o22:90, o31:90, o32:100
 };
 const MIN1 = ['ratio1','ratio2','cap','fee'];           // قيم لازم تبقى 1 على الأقل
-const FDEF = {a:true, b:true, occ:100, risk:0};
+const FDEF = {a:true, b:false, occ:100, risk:0};
 const P = {...PDEF}, S = {...FDEF};
 const NAME = {a:'الطريقة الأولى', b:'الطريقة الثانية'};
 const KEY = 'nursery-feasibility-v2';

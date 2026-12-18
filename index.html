@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دراسة جدوى مركز ضيافة أطفال - أبها</title>
-<meta name="claude:search" content="لوحة دراسة جدوى لمركز ضيافة أطفال في أبها تقارن بين طريقتين للاستثمار على 10 سنين. فيها كروت أرقام وشارتات وجدول سنة بسنة، وفلاتر للطريقة ونسبة الإشغال والإيراد الشهري من الطفل مع زرار رجوع للحساب الأصلي. داش بورد مالي تفاعلي بالعربي.">
+<meta name="claude:search" content="دراسة جدوى لمركز ضيافة أطفال في أبها تقارن بين طريقتين للاستثمار على 10 سنين. فيها فهرس جانبي بخمس صفحات: رأس المال، المصروفات، الإيرادات، الداش بورد، والافتراضات. المصروفات والإيرادات جداول قابلة للتعديل، والداش بورد فيه كروت وشارتات دائرية وخطية وجدول سنة بسنة مع فلاتر وزرار رجوع للحساب الأصلي. داش بورد مالي تفاعلي بالعربي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,10 +13,9 @@
   color-scheme:light;
   --bg:#F2F6FA; --card:#FFFFFF; --ink:#22364F; --muted:#6B7F96; --line:#DCE5EE;
   --deep:#152F51; --accent:#0076B3; --grid:#E7EDF3; --axis:#C2CDD8;
-  --hit:#FCE4E4; --hit-ink:#A33333; --good-ink:#006c10;
+  --hit:#FCE4E4; --hit-ink:#A33333;
   --p1:#257de0; --p2:#f47230;
   --c1:#00b894; --c2:#f2a600; --c3:#ee7fac; --c4:#008a17; --c5:#6a4ce2;
-  --neutral:#6B7F96;
   --shadow:0 1px 2px rgba(21,47,81,.06),0 8px 24px rgba(21,47,81,.07);
   --body:'Cairo','Segoe UI',system-ui,sans-serif;
 }
@@ -25,21 +24,36 @@
     color-scheme:dark;
     --bg:#0E1A28; --card:#152435; --ink:#E3ECF5; --muted:#91A6BE; --line:#26384E;
     --deep:#0B1726; --accent:#4EB3E6; --grid:#22344A; --axis:#3A4F68;
-    --hit:#4A2222; --hit-ink:#FFB4B4; --good-ink:#53c556;
+    --hit:#4A2222; --hit-ink:#FFB4B4;
     --p1:#338ced; --p2:#e76624;
     --c1:#00a888; --c2:#d28e05; --c3:#e24d8b; --c4:#0aac23; --c5:#9887ef;
-    --neutral:#91A6BE;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;direction:rtl}
-.wrap{padding:18px 16px 32px}
-.inner{max-width:1280px;margin-inline:auto}
-h1{margin:0;font-size:clamp(19px,4vw,26px);font-weight:700;text-wrap:balance}
+.shell{max-width:1440px;margin-inline:auto;padding:18px 16px 32px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:start}
+main{min-width:0}
+h1{margin:0;font-size:clamp(19px,4vw,25px);font-weight:700;text-wrap:balance}
 .when{margin-top:4px;font-size:13px;color:var(--muted)}
-.snap{display:inline-flex;gap:6px;margin-top:10px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:11.5px}
-.snap b{color:var(--ink);font-weight:600}
+
+/* الفهرس */
+.index{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;gap:4px}
+.index .ttl{font-size:11px;font-weight:700;color:var(--muted);padding:4px 8px 6px}
+.index a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+.index a span{width:20px;height:20px;border-radius:50%;background:var(--bg);color:var(--muted);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.index a:hover{background:var(--bg)}
+.index a.on{background:var(--deep);color:#fff}
+.index a.on span{background:rgba(255,255,255,.18);color:#fff}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .index{top:0;z-index:20;flex-direction:row;overflow-x:auto;border-radius:0 0 10px 10px;margin-inline:-16px;border-inline:0;border-top:0}
+  .index .ttl{display:none}
+}
+
+.page{display:none} .page.on{display:block}
+.page>h2{margin:16px 0 2px;font-size:18px}
+.page>.sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
 
 /* الفلاتر */
 .tools{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
@@ -54,44 +68,58 @@ h1{margin:0;font-size:clamp(19px,4vw,26px);font-weight:700;text-wrap:balance}
 input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
 .num{font-family:inherit;font-size:13px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
 .num:focus{border-color:var(--accent)}
+td .num{width:120px;padding:6px 8px;direction:ltr;text-align:right}
 .reset{font-family:inherit;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:7px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--hit-ink);white-space:nowrap}
 .reset:hover{background:var(--hit)}
 .state{width:100%;font-size:12px;color:var(--muted)}
 .state b{color:var(--ink)}
 .state.changed b{color:var(--hit-ink)}
-
-@media (min-width:821px){.tools{position:sticky;top:0;z-index:10}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar .state{width:auto;flex:1 1 240px}
 
 /* الكروت */
-.tiles{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.tiles{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
 .tile .k{font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.tile .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;line-height:1.5}
+.tile .row{display:flex;align-items:baseline;gap:7px;line-height:1.5}
 .tile .row i{width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
-.tile .row .n{font-size:20px;font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isolate}
-.tile .row .n.neg{color:var(--hit-ink)}
-.tile .row small{font-size:11px;color:var(--muted);flex-basis:100%;margin-bottom:4px}
+.n{font-size:20px;font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.n.neg{color:var(--hit-ink)}
 .tile.one .row .n{font-size:24px}
+.dl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.9}
+.dl b{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.dl.tot{border-top:1.5px solid var(--ink);margin-top:4px;padding-top:4px;color:var(--ink);font-weight:700}
+.dl.tot b{font-size:19px;font-weight:700}
+.dl.tot b.neg{color:var(--hit-ink)}
 
-/* الشارتات */
+/* الكروت العامة والشارتات */
 .grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid.pies{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1180px){.grid.pies{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three>.card:last-child{grid-column:1/-1}}
+@media (max-width:640px){.grid,.grid.pies,.grid.three{grid-template-columns:minmax(0,1fr)}}
+.stackv{display:grid;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:14px;min-width:0;position:relative}
-.card.wide{grid-column:1/-1}
-.card h2{margin:0;font-size:14.5px;font-weight:700}
+.card h3{margin:0;font-size:14.5px;font-weight:700}
 .card .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px}
 .plots{display:grid;gap:12px;margin-top:8px}
 .plots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:560px){.plots.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.plots.two.wrap{grid-template-columns:minmax(0,1fr)}}
 .plot{position:relative;min-width:0}
-.plot .cap{font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;margin-bottom:2px}
-.plot .cap i{width:9px;height:9px;border-radius:50%}
+.cap{font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.cap i{width:9px;height:9px;border-radius:50%}
 svg{display:block;width:100%;height:auto;overflow:visible;direction:ltr}
 svg text{font-family:var(--body);font-size:11px;fill:var(--muted)}
-svg text.v{fill:var(--ink);font-weight:600}
+.pie svg{max-width:150px;margin-inline:auto}
+.pleg{width:100%;margin-top:10px;border-collapse:collapse;min-width:0}
+.pleg td,.pleg th{padding:3px 4px;font-size:12px;border:0;background:none;color:var(--ink);white-space:normal}
+.pleg th{color:var(--muted);font-weight:600;font-size:11px;text-align:end}
+.pleg td:first-child{display:flex;align-items:center;gap:6px}
+.pleg td i{width:10px;height:10px;border-radius:3px;flex:none}
+.pleg td.x{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tip{position:absolute;z-index:5;pointer-events:none;background:var(--deep);color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.7;box-shadow:0 8px 24px rgba(10,25,45,.3);min-width:150px;max-width:240px}
 .tip b{display:block;font-size:12px;margin-bottom:2px}
 .tip div{display:flex;justify-content:space-between;gap:12px}
@@ -99,204 +127,237 @@ svg text.v{fill:var(--ink);font-weight:600}
 .tip i{width:8px;height:8px;border-radius:50%;flex:none}
 .tip .x{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:600}
 
-/* الجدول */
+/* الجداول */
 .scroll{overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.wide{min-width:640px}
 th{background:var(--deep);color:#fff;font-size:11.5px;font-weight:600;padding:8px 9px;text-align:start;white-space:nowrap}
-td{padding:7px 9px;border-top:1px solid var(--line);font-size:12.5px;white-space:nowrap}
-td.x{direction:ltr;text-align:right}
+td{padding:7px 9px;border-top:1px solid var(--line);font-size:12.5px}
+td.x{direction:ltr;text-align:right;white-space:nowrap}
 td.neg{color:var(--hit-ink)}
+td.mut{color:var(--muted)}
 tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--card))}
-details{margin-top:12px}
-details summary{cursor:pointer;font-weight:700;font-size:14px}
 .notes{margin:8px 0 0;padding-inline-start:18px;color:var(--muted);font-size:12.5px;line-height:1.9}
 .notes b{color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8}
 </style>
 </head>
 <body>
-<div class="wrap"><div class="inner">
+<div class="shell">
 
+<nav class="index" id="nav" aria-label="الفهرس">
+  <div class="ttl">الفهرس</div>
+  <a href="#capital"><span>1</span>رأس المال</a>
+  <a href="#expenses"><span>2</span>المصروفات</a>
+  <a href="#revenue"><span>3</span>الإيرادات</a>
+  <a href="#dashboard"><span>4</span>الداش بورد</a>
+  <a href="#notes"><span>5</span>الافتراضات</a>
+</nav>
+
+<main>
 <header>
   <h1>دراسة جدوى مركز ضيافة أطفال - أبها</h1>
-  <div class="when">مقارنة بين الطريقة الأولى (مستثمر أجنبي 100%) والطريقة الثانية (باسم سعودي، نصيبنا 85%) على 10 سنين</div>
-  <div class="snap">الطاقة القصوى <b>120 طفل</b> · المبالغ <b>بالريال السعودي</b> · المصاريف التشغيلية <b>تقديرية</b></div>
+  <div class="when">مقارنة بين الطريقة الأولى (مستثمر أجنبي 100%) والطريقة الثانية (باسم سعودي، نصيبنا 85%) على 10 سنين · المبالغ بالريال السعودي</div>
 </header>
 
-<section class="tools" aria-label="الفلاتر">
-  <div class="fld" style="flex:0 1 auto">
-    <span>الطريقة</span>
-    <div class="chips">
-      <button class="chip a on" id="pA" aria-pressed="true"><i></i>الأولى</button>
-      <button class="chip b on" id="pB" aria-pressed="true"><i></i>الثانية</button>
-    </div>
-  </div>
-  <label class="fld">
-    <span>نسبة الإشغال المستهدفة: <b id="occV">100%</b></span>
-    <input type="range" id="occ" min="30" max="100" step="5" value="100">
-  </label>
-  <label class="fld" style="flex:1 1 130px">
-    <span>الإيراد الشهري من الطفل (ريال)</span>
-    <input class="num" type="number" id="fee" min="300" max="5000" step="50" value="1200" inputmode="numeric">
-  </label>
-  <label class="fld">
-    <span>مخاطرة الطريقة الثانية سنويًا: <b id="riskV">0%</b></span>
-    <input type="range" id="risk" min="0" max="30" step="1" value="0">
-  </label>
-  <button class="reset" id="reset">الرجوع للحساب الأصلي</button>
-  <div class="state" id="state"></div>
+<!-- ============ 1: رأس المال ============ -->
+<section class="page" id="pg-capital">
+  <h2>رأس المال المتوقع للبداية</h2>
+  <div class="sub">بنود كل حالة. الأرقام دي بتتغير بس لو عدّلت جدول مصاريف التأسيس في صفحة المصروفات.</div>
+  <div class="grid" id="capTables"></div>
+  <div class="hint">إيجار أول سنة مدفوع مقدّم، والاحتياطي مبلغ محجوز لتغطية خسارة الشهور الأولى ومش مصروف، فمش بيتخصم من الأرباح.</div>
 </section>
 
-<section class="tiles" id="tiles"></section>
+<!-- ============ 2: المصروفات ============ -->
+<section class="page" id="pg-expenses">
+  <h2>المصروفات</h2>
+  <div class="sub">عدّل أي رقم والداش بورد وباقي الصفحات تتحدّث على طول. التعديل بيتحفظ على الجهاز ده بس.</div>
+  <div class="bar"><div class="state" data-state></div><button class="reset" data-reset>الرجوع للحساب الأصلي</button></div>
+  <div class="stackv">
+    <div class="card"><h3>مصاريف التأسيس</h3><div class="sub">مرة واحدة في البداية، وهي اللي بتكوّن رأس المال</div><div class="scroll"><table id="tSetup"></table></div></div>
+    <div class="card"><h3>المصاريف الثابتة</h3><div class="sub">مبتتغيرش بعدد الأطفال. الرواتب بتزيد بنسبة الزيادة كل سنتين</div><div class="scroll"><table id="tFixed"></table></div></div>
+    <div class="card"><h3>المصاريف المتغيرة</h3><div class="sub">بتتغير بعدد الأطفال أو بالإيراد أو بالربح</div><div class="scroll"><table id="tVar"></table></div>
+      <div class="scroll"><table id="tVarSum"></table></div></div>
+  </div>
+</section>
 
-<section class="grid">
-  <div class="card wide">
-    <h2>تفصيل رأس المال المطلوب للبداية</h2>
-    <div class="sub">بنود التأسيس، وبعدها تشغيل كل شهر لحد ما الإيراد يغطي المصاريف</div>
-    <div class="plots" id="capX"></div>
+<!-- ============ 3: الإيرادات ============ -->
+<section class="page" id="pg-revenue">
+  <h2>الإيرادات</h2>
+  <div class="sub">رسم الطفل وخطة الإشغال، وجدول الإيراد سنة بسنة. التعديل بيتحفظ على الجهاز ده بس.</div>
+  <div class="bar"><div class="state" data-state></div><button class="reset" data-reset>الرجوع للحساب الأصلي</button></div>
+  <div class="grid">
+    <div class="card"><h3>أساس الإيراد</h3><div class="scroll"><table id="tRevIn"></table></div></div>
+    <div class="card"><h3>خطة الإشغال</h3><div class="sub">نسبة من الطاقة القصوى في كل نصف سنة</div><div class="scroll"><table id="tPlan"></table></div></div>
   </div>
-  <div class="card">
-    <h2>صافي ربحنا السنوي</h2>
-    <div class="sub">بعد كل المصاريف والضرائب، والسنة الأولى بعد خصم التأسيس</div>
-    <div class="legend" id="lgA"></div>
-    <div class="plots"><div class="plot" id="chA"></div></div>
-  </div>
-  <div class="card">
-    <h2>الربح التراكمي</h2>
-    <div class="sub">مجموع صافي ربحنا من أول سنة لحد كل سنة</div>
-    <div class="legend" id="lgB"></div>
-    <div class="plots"><div class="plot" id="chB"></div></div>
-  </div>
-  <div class="card wide">
-    <h2>الإيراد بيروح فين كل سنة</h2>
-    <div class="sub">توزيع الإيراد المحصّل على المصاريف والضرائب وصافي ربحنا (من غير التأسيس)</div>
+  <div class="card" style="margin-top:12px"><h3>الإيراد سنة بسنة</h3><div class="sub" id="revNote"></div><div class="scroll"><table class="wide" id="tRev"></table></div></div>
+</section>
+
+<!-- ============ 4: الداش بورد ============ -->
+<section class="page" id="pg-dashboard">
+  <section class="tools" aria-label="الفلاتر">
+    <div class="fld" style="flex:0 1 auto">
+      <span>الطريقة</span>
+      <div class="chips">
+        <button class="chip a on" id="pA" aria-pressed="true"><i></i>الأولى</button>
+        <button class="chip b on" id="pB" aria-pressed="true"><i></i>الثانية</button>
+      </div>
+    </div>
+    <label class="fld">
+      <span>نسبة الإشغال المستهدفة: <b id="occV">100%</b></span>
+      <input type="range" id="occ" min="30" max="100" step="5" value="100">
+    </label>
+    <label class="fld" style="flex:1 1 130px">
+      <span>الإيراد الشهري من الطفل (ريال)</span>
+      <input class="num" type="number" id="fee" data-p="fee" min="1" step="50" inputmode="numeric">
+    </label>
+    <label class="fld">
+      <span>مخاطرة الطريقة الثانية سنويًا: <b id="riskV">0%</b></span>
+      <input type="range" id="risk" min="0" max="30" step="1" value="0">
+    </label>
+    <button class="reset" data-reset>الرجوع للحساب الأصلي</button>
+    <div class="state" data-state></div>
+  </section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="grid pies" id="pies"></section>
+
+  <div class="card" style="margin-top:12px">
+    <h3>توزيع الإيراد والمصروف</h3>
+    <div class="sub">الإيراد المحصّل كل سنة موزّع على المصاريف والضرائب وصافي ربحنا (من غير التأسيس)</div>
     <div class="legend" id="lgC"></div>
     <div class="plots" id="chC"></div>
   </div>
-  <div class="card wide">
-    <h2>إجمالي كل بند في 10 سنين</h2>
-    <div class="sub">مرتّب من الأكبر للأصغر</div>
-    <div class="plots" id="chD"></div>
-  </div>
-  <div class="card">
-    <h2>تأثير نسبة الإشغال على ربح 10 سنين</h2>
-    <div class="sub">التراكمي بعد 10 سنين عند كل نسبة إشغال، والنقطة هي النسبة المختارة</div>
-    <div class="legend" id="lgE"></div>
-    <div class="plots"><div class="plot" id="chE"></div></div>
-  </div>
-  <div class="card">
-    <h2>عدد الأطفال في كل نصف سنة</h2>
-    <div class="sub">حسب خطة التشغيل التدريجي ونسبة الإشغال المختارة</div>
-    <div class="plots"><div class="plot" id="chF"></div></div>
-  </div>
-  <div class="card wide">
-    <h2>الجدول سنة بسنة</h2>
-    <div class="sub">نفس أرقام الشارتات</div>
-    <div class="scroll"><table id="tbl"></table></div>
-  </div>
-  <div class="card wide">
-    <details open>
-      <summary>الافتراضات واللي مش داخل في الحساب</summary>
-      <ul class="notes">
-        <li><b>الإشغال:</b> السنة الأولى 30% ثم 80%، الثانية 70% ثم 90%، ومن الثالثة 90% ثم 100% (كل نصف سنة ثابت). أول شهر من غير إيراد. فلتر الإشغال بيضرب الخطة دي في النسبة المختارة.</li>
-        <li><b>الرواتب:</b> مديرة 5,000، مدرسة 4,500، عاملة وحارس 4,000 للاتنين، وزيادة 10% كل سنتين. مدرسة لكل 10 أطفال لحد 60 طفل، وبعدها مدرسة لكل 15.</li>
-        <li><b>التأمينات الاجتماعية:</b> 11.75% على السعوديين و2% على العاملة الوافدة، مع 8,500 ريال سنويًا مقابل مالي ورخصة عمل للعاملة. النسبة للمشتركين الجدد ممكن تكون أعلى.</li>
-        <li><b>المصاريف الثابتة سنويًا:</b> إيجار 70,000، كهرباء ومياه وإنترنت 20,000، مستلزمات ونظافة 20,000، صيانة 5,000، تسويق 6,000، محاسب 8,000. التسويق والمحاسب تقدير.</li>
-        <li><b>رأس المال المطلوب للبداية:</b> تكلفة التأسيس + أقصى عجز تشغيل تراكمي محسوب شهر بشهر لحد ما الإيراد يغطي المصاريف (قبل الضريبة والزكاة ونصيب صاحب الترخيص). المصاريف السنوية موزعة على 12 شهر، فلو الإيجار بيتدفع مقدّم لسنة أو 6 شهور، المبلغ المطلوب يزيد بقيمة المقدّم. مفيش احتياطي طوارئ.</li>
-        <li><b>القيمة المضافة:</b> 15% ومحسوبة على إن رسم الطفل شامل الضريبة.</li>
-        <li><b>الطريقة الأولى:</b> تأسيس 140,000 (سجل 30,000، أثاث 20,000، توضيبات 10,000، دفاع مدني ومكتب هندسي 80,000 تقدير). تجديد السجل 2,000 سنويًا. ضريبة دخل 20%.</li>
-        <li><b>الطريقة الثانية:</b> تأسيس 30,000 (أثاث وتوضيبات). رسوم الجمعية 13,000 سنويًا. زكاة 2.5% من صافي الربح للتبسيط. 15% من الصافي لصاحب الترخيص.</li>
-        <li><b>مخاطرة الطريقة الثانية:</b> احتمال سنوي إن الترتيب ينتهي (انسحاب صاحب الترخيص، توقف الجمعية، أو مخالفة) وتتوقف الأرباح بعدها. النسبة تقديرية والديفولت صفر. الغرامات مش محسوبة.</li>
-        <li><b>مش داخل في الحساب:</b> التأمين الطبي للموظفين، إقامة العاملة، أي زيادة في الإيجار أو الرسوم، وأي اشتراك خدمات سنوي فوق تجديد السجل.</li>
-        <li><b>محتاج تأكيد رسمي:</b> أهلية المستثمر الأجنبي لترخيص النشاط من وزارة الموارد البشرية، إعفاءات الجمعية، وعقد التشغيل في الطريقة الثانية (مراجعة محامي بسبب نظام مكافحة التستر).</li>
-      </ul>
-    </details>
+
+  <section class="grid three" style="margin-top:12px">
+    <div class="card">
+      <h3>صافي الربح السنوي</h3>
+      <div class="sub">بعد كل المصاريف والضرائب، والسنة الأولى بعد خصم التأسيس</div>
+      <div class="legend" id="lgA"></div>
+      <div class="plots"><div class="plot" id="chA"></div></div>
+    </div>
+    <div class="card">
+      <h3>الربح التراكمي</h3>
+      <div class="sub">مجموع صافي الربح من أول سنة لحد كل سنة</div>
+      <div class="legend" id="lgB"></div>
+      <div class="plots"><div class="plot" id="chB"></div></div>
+    </div>
+    <div class="card">
+      <h3>تشغيل الشهور الأولى لحد ما الإيراد يغطي المصاريف</h3>
+      <div class="sub">فرق كل شهر = صافي الإيراد ناقص مصاريف التشغيل، قبل الضريبة والزكاة</div>
+      <div class="scroll"><table id="tMonths"></table></div>
+    </div>
+  </section>
+
+  <div class="card" style="margin-top:12px">
+    <h3>الجدول سنة بسنة</h3>
+    <div class="scroll"><table class="wide" id="tbl"></table></div>
   </div>
 </section>
 
-</div></div>
+<!-- ============ 5: الافتراضات ============ -->
+<section class="page" id="pg-notes">
+  <h2>الافتراضات واللي مش داخل في الحساب</h2>
+  <div class="card">
+    <ul class="notes">
+      <li><b>رأس المال:</b> بنود التأسيس + إيجار أول سنة مقدّم + احتياطي مقابل خسائر. مبيتأثرش بنسبة الإشغال ولا بالمصاريف الثابتة والمتغيرة.</li>
+      <li><b>الاحتياطي مقابل خسائر:</b> القيمة الأصلية هي خسارة أول 6 شهور حسب الخطة (60,789 للأولى و67,289 للثانية). رقم تقديري وتقدر تغيّره من صفحة المصروفات.</li>
+      <li><b>إيجار أول سنة:</b> ظاهر في رأس المال لأنه بيتدفع مقدّم، ومحسوب مرة واحدة بس في الأرباح كمصروف السنة الأولى.</li>
+      <li><b>الإشغال:</b> السنة الأولى 30% ثم 80%، الثانية 70% ثم 90%، ومن الثالثة 90% ثم 100% (كل نصف سنة ثابت). أول شهر من غير إيراد. فلتر الإشغال بيضرب الخطة دي في النسبة المختارة.</li>
+      <li><b>الرواتب:</b> مديرة 5,000، مدرسة 4,500، عاملة وحارس 4,000 للاتنين، وزيادة 10% كل سنتين. مدرسة لكل 10 أطفال لحد 60 طفل، وبعدها مدرسة لكل 15.</li>
+      <li><b>التأمينات الاجتماعية:</b> 11.75% على السعوديين و2% على العاملة الوافدة، مع 8,500 ريال سنويًا مقابل مالي ورخصة عمل للعاملة. النسبة للمشتركين الجدد ممكن تكون أعلى.</li>
+      <li><b>أرقام تقديرية:</b> التسويق، المحاسب، الدفاع المدني والمكتب الهندسي، والاحتياطي.</li>
+      <li><b>القيمة المضافة:</b> 15% ومحسوبة على إن رسم الطفل شامل الضريبة.</li>
+      <li><b>الطريقة الأولى:</b> ضريبة دخل 20%، وتجديد السجل 2,000 سنويًا من السنة الثانية.</li>
+      <li><b>الطريقة الثانية:</b> رسوم الجمعية 13,000 سنويًا، زكاة 2.5% من صافي الربح للتبسيط، و15% من الصافي لصاحب الترخيص. مفيش دفاع مدني حسب افتراض الجمعية.</li>
+      <li><b>مخاطرة الطريقة الثانية:</b> احتمال سنوي إن الترتيب ينتهي وتتوقف الأرباح بعدها. النسبة تقديرية والأصل صفر. الغرامات مش محسوبة.</li>
+      <li><b>مش داخل في الحساب:</b> التأمين الطبي للموظفين، إقامة العاملة، أي زيادة في الإيجار أو الرسوم، وأي اشتراك خدمات سنوي فوق تجديد السجل.</li>
+      <li><b>محتاج تأكيد رسمي:</b> أهلية المستثمر الأجنبي لترخيص النشاط من وزارة الموارد البشرية، إعفاءات الجمعية، وعقد التشغيل في الطريقة الثانية (مراجعة محامي بسبب نظام مكافحة التستر).</li>
+      <li><b>التعديلات:</b> أي تعديل في صفحتي المصروفات والإيرادات بيتحفظ على الجهاز اللي اتعدّل منه بس، وزرار «الرجوع للحساب الأصلي» بيرجّع كل الأرقام.</li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
 
 <script>
-/* ============ النموذج المالي ============ */
-const DEF = {occ:100, fee:1200, risk:0, a:true, b:true};
-const CAP = 120;
-const PLAN = y => y===1 ? [.30,.80] : y===2 ? [.70,.90] : [.90,1.00];
-const FIXED = [['الإيجار',70000],['كهرباء ومياه وإنترنت',20000],['مستلزمات ونظافة',20000],
-               ['صيانة وتجديد ألعاب',5000],['تسويق',6000],['محاسب وإقرارات',8000]];
-const LEVY = 8500;
-const SETUP_ITEMS = {a:[['سجل المستثمر الأجنبي',30000],['طاولات وكراسي وألعاب وكتب',20000],['توضيبات داخلية',10000],['دفاع مدني ومكتب هندسي (تقدير)',80000]],
-                     b:[['طاولات وكراسي وألعاب وكتب',20000],['توضيبات داخلية',10000]]};
-const SETUP = {a:SETUP_ITEMS.a.reduce((s,r)=>s+r[1],0), b:SETUP_ITEMS.b.reduce((s,r)=>s+r[1],0)};
+/* ============ المدخلات الأصلية ============ */
+const PDEF = {
+  reg:30000, furn:20000, fit:10000, civil:80000, rent:70000, resA:60789, resB:67289,
+  util:20000, supp:20000, maint:5000, mkt:6000, acct:8000,
+  mgr:5000, guard:2000, worker:2000, levy:8500, renew:2000, assoc:13000,
+  teacher:4500, ratio1:10, upto:60, ratio2:15, gosiS:11.75, gosiX:2, raise:10,
+  vat:15, tax:20, zakat:2.5, owner:15,
+  fee:1200, cap:120, free:1, o11:30, o12:80, o21:70, o22:90, o31:90, o32:100
+};
+const MIN1 = ['ratio1','ratio2','cap','fee'];           // قيم لازم تبقى 1 على الأقل
+const FDEF = {a:true, b:true, occ:100, risk:0};
+const P = {...PDEF}, S = {...FDEF};
 const NAME = {a:'الطريقة الأولى', b:'الطريقة الثانية'};
-const teachers = n => Math.ceil(Math.min(n,60)/10) + Math.ceil(Math.max(n-60,0)/15);
+const KEY = 'nursery-feasibility-v2';
+try{ const saved = JSON.parse(localStorage.getItem(KEY)||'{}');
+  for(const k in PDEF) if(typeof saved[k]==='number' && isFinite(saved[k]) && saved[k]>=0) P[k]=saved[k]; }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} };
 
-function yearCalc(path, y, kids, months, fee, risk){
-  const f = Math.pow(1.1, Math.floor((y-1)/2));
-  let gross=0, sal=0, gosi=0;
-  kids.forEach((n,i)=>{
-    const t = teachers(n), saudi=(5000+t*4500+2000)*f, exp=2000*f;
-    gross += n*fee*months[i];
-    sal += (saudi+exp)*6; gosi += (saudi*.1175+exp*.02)*6;
-  });
-  const vat = gross*15/115, net = gross-vat;
-  const fixed = FIXED.reduce((s,r)=>s+r[1],0);
-  const r = {y, kids, gross, vat, net, sal, gosi, fixed, levy:LEVY, reg:0, assoc:0, tax:0, zakat:0, owner:0};
-  if(path==='a'){
-    r.reg = y>1 ? 2000 : 0;
-    const pbt = net-sal-gosi-fixed-LEVY-r.reg;
-    r.tax = Math.max(pbt,0)*.2; r.profit = pbt-r.tax;
-  } else {
-    r.assoc = 13000;
-    const pb = net-sal-gosi-fixed-LEVY-r.assoc;
-    r.zakat = Math.max(pb,0)*.025; const a = pb-r.zakat;
-    r.owner = Math.max(a,0)*.15; r.profit = a-r.owner;
+/* ============ النموذج المالي ============ */
+const planOf = y => y===1 ? [P.o11,P.o12] : y===2 ? [P.o21,P.o22] : [P.o31,P.o32];
+const kidsOf = (y,i) => Math.min(P.cap, Math.round(P.cap*planOf(y)[i]/100*S.occ/100));
+const teachers = n => Math.ceil(Math.min(n,P.upto)/P.ratio1) + Math.ceil(Math.max(n-P.upto,0)/P.ratio2);
+const opsYear = () => P.rent+P.util+P.supp+P.maint+P.mkt+P.acct;
+const setupSpend = p => p==='a' ? P.reg+P.furn+P.fit+P.civil : P.furn+P.fit;   // اللي بيتخصم من ربح السنة الأولى
+const capitalItems = p => (p==='a'
+  ? [['سجل المستثمر الأجنبي',P.reg],['طاولات وكراسي وألعاب وكتب',P.furn],['توضيبات داخلية',P.fit],['دفاع مدني ومكتب هندسي (تقدير)',P.civil],['إيجار أول سنة (مقدّم)',P.rent],['احتياطي مقابل خسائر',P.resA]]
+  : [['طاولات وكراسي وألعاب وكتب',P.furn],['توضيبات داخلية',P.fit],['إيجار أول سنة (مقدّم)',P.rent],['احتياطي مقابل خسائر',P.resB]]);
+const capitalOf = p => capitalItems(p).reduce((s,r)=>s+r[1],0);
+
+function yearCalc(path, y){
+  const f = Math.pow(1+P.raise/100, Math.floor((y-1)/2));
+  const r = {y, kids:[], gross:0, teach:0, mgrS:0, gw:0, gosi:0, tax:0, zakat:0, owner:0};
+  for(let i=0;i<2;i++){
+    const n = kidsOf(y,i), t = teachers(n);
+    const m = 6 - (y===1&&i===0 ? Math.min(6,P.free) : 0);
+    r.kids.push(n); r.gross += n*P.fee*m;
+    r.teach += t*P.teacher*f*6; r.mgrS += P.mgr*f*6; r.gw += (P.guard+P.worker)*f*6;
+    r.gosi += ((P.mgr+t*P.teacher+P.guard)*f*P.gosiS/100 + P.worker*f*P.gosiX/100)*6;
   }
-  r.rf = path==='b' ? Math.pow(1-risk/100, y-1) : 1;
-  r.setup = y===1 ? SETUP[path] : 0;
+  r.sal = r.teach+r.mgrS+r.gw;
+  r.vat = r.gross*P.vat/(100+P.vat); r.net = r.gross-r.vat;
+  r.ops = opsYear(); r.levy = P.levy;
+  r.renew = path==='a' && y>1 ? P.renew : 0; r.assoc = path==='b' ? P.assoc : 0;
+  const pb = r.net-r.sal-r.gosi-r.ops-r.levy-r.renew-r.assoc;
+  if(path==='a'){ r.tax = Math.max(pb,0)*P.tax/100; r.profit = pb-r.tax; }
+  else { r.zakat = Math.max(pb,0)*P.zakat/100; const a = pb-r.zakat; r.owner = Math.max(a,0)*P.owner/100; r.profit = a-r.owner; }
+  r.rf = path==='b' ? Math.pow(1-S.risk/100, y-1) : 1;
+  r.setup = y===1 ? setupSpend(path) : 0;
   r.cash = r.profit*r.rf - r.setup;
   return r;
 }
-function run(path, occ, fee, risk){
-  const rows=[]; let cum=0;
-  for(let y=1;y<=10;y++){
-    const kids = PLAN(y).map(o=>Math.min(CAP, Math.round(CAP*o*occ/100)));
-    const r = yearCalc(path, y, kids, y===1?[5,6]:[6,6], fee, risk);
-    cum += r.cash; r.cum = cum; rows.push(r);
+function run(path){ const rows=[]; let cum=0, g=0;
+  for(let y=1;y<=10;y++){ const r=yearCalc(path,y); cum+=r.cash; g+=r.gross; r.cum=cum; r.cumGross=g; rows.push(r); }
+  return rows; }
+/* شهور السنة الأولى: صافي الإيراد ناقص مصاريف التشغيل قبل الضريبة والزكاة */
+function monthsOf(path){
+  const other = (opsYear()+P.levy+(path==='b'?P.assoc:0))/12, out=[]; let cum=0, low=0, lowAt=0;
+  for(let m=1;m<=12;m++){
+    const n = kidsOf(1, m<=6?0:1), t = teachers(n);
+    const staff = (P.mgr+t*P.teacher+P.guard)*(1+P.gosiS/100) + P.worker*(1+P.gosiX/100);
+    const net = (m<=P.free ? 0 : n*P.fee)*100/(100+P.vat), cost = staff+other, diff = net-cost;
+    cum += diff; out.push({m, kids:n, net, cost, diff, cum});
+    if(cum<low){ low=cum; lowAt=m; }
   }
-  return rows;
-}
-/* رأس المال المطلوب للبداية = التأسيس + أقصى عجز تشغيل تراكمي (شهر بشهر، قبل الضريبة والزكاة ونصيب صاحب الترخيص) */
-function capital(path, occ, fee){
-  const fixedM = (FIXED.reduce((s,r)=>s+r[1],0) + LEVY) / 12;
-  let cum=0, low=0, lowAt=0; const months=[];
-  for(let y=1;y<=10;y++){
-    const f = Math.pow(1.1, Math.floor((y-1)/2));
-    const yearly = path==='a' ? (y>1?2000:0) : 13000;
-    PLAN(y).forEach((o,i)=>{
-      const n = Math.min(CAP, Math.round(CAP*o*occ/100)), t = teachers(n);
-      const saudi=(5000+t*4500+2000)*f, exp=2000*f;
-      const staff = saudi*1.1175 + exp*1.02, other = fixedM + yearly/12, cost = staff + other;
-      for(let m=0;m<6;m++){
-        const gross = (y===1&&i===0&&m===0) ? 0 : n*fee;
-        cum += gross*100/115 - cost; months.push({kids:n, net:gross*100/115, staff, other, diff:gross*100/115-cost, cum});
-        if(cum<low){ low=cum; lowAt=months.length; }
-      }
-    });
-  }
-  return {setup:SETUP[path], working:-low, total:SETUP[path]-low, months:months.slice(0,lowAt), lowAt};
-}
-function breakeven(path, fee){
-  // أقل عدد أطفال يفضل المشروع كسبان عنده وعند أي عدد أكبر منه
-  for(let n=CAP;n>=1;n--) if(yearCalc(path,1,[n,n],[6,6],fee,0).profit<0) return n===CAP?null:n+1;
-  return 1;
+  return {rows:out, lowAt, deficit:-low};
 }
 
 /* ============ أدوات العرض ============ */
 const $ = id => document.getElementById(id);
 const fmt = v => Math.round(v).toLocaleString('en-US');
+const pct = v => (v>=10||v===0 ? Math.round(v) : v.toFixed(1))+'%';
 const compact = v => { const a=Math.abs(v), s=v<0?'-':'';
   if(a>=1e6) return s+(a/1e6).toFixed(a>=1e7?0:1).replace(/\.0$/,'')+' مليون';
   if(a>=1e3) return s+Math.round(a/1e3)+' ألف'; return s+Math.round(a); };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const cell = v => `<td class="x${v<0?' neg':''}">${fmt(v)}</td>`;
 const NS='http://www.w3.org/2000/svg';
 function el(tag, at, parent, text){ const e=document.createElementNS(NS,tag);
   for(const k in at) e.setAttribute(k,at[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
@@ -304,7 +365,6 @@ function ticks(min,max,n=4){ if(min===max){max=min+1}
   const raw=(max-min)/n, p=Math.pow(10,Math.floor(Math.log10(raw))), m=[1,2,2.5,5,10].find(k=>k*p>=raw)*p;
   const out=[]; for(let v=Math.floor(min/m)*m; v<=max+m*.001; v+=m) out.push(Math.abs(v)<1e-6?0:v);
   if(out[out.length-1]<max) out.push(out[out.length-1]+m); return out; }
-
 function tipShow(host, x, y, html){
   let t=host.querySelector('.tip'); if(!t){t=document.createElement('div');t.className='tip';host.appendChild(t);}
   t.innerHTML=html; t.style.display='block';
@@ -316,9 +376,9 @@ function tipHide(host){ const t=host.querySelector('.tip'); if(t) t.style.displa
 const tipRow=(c,k,v)=>`<div><span>${c?`<i style="background:${c}"></i>`:''}${k}</span><span class="x">${v}</span></div>`;
 
 /* إطار الشارت: المحور الأفقي من اليمين للشمال */
-function frame(host, {h=250, cats, min, max, padR=58, even=false}){
+function frame(host, {h=250, cats, min, max, padR=58}){
   host.innerHTML='';
-  const W=Math.max(280, host.clientWidth||520), padL=10, padT=14, padB=26;
+  const W=Math.max(260, host.clientWidth||520), padL=10, padT=14, padB=26;
   const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,role:'img'},host);
   const tk=ticks(Math.min(0,min), Math.max(0,max)), lo=tk[0], hi=tk[tk.length-1];
   const ys=v=>padT+(hi-v)/(hi-lo)*(h-padT-padB);
@@ -326,20 +386,17 @@ function frame(host, {h=250, cats, min, max, padR=58, even=false}){
   const xs=i=>W-padR-band*(i+.5);
   tk.forEach(v=>{ el('line',{x1:padL,x2:W-padR,y1:ys(v),y2:ys(v),stroke:css(v===0?'--axis':'--grid'),'stroke-width':1},svg);
     el('text',{x:W-1,y:ys(v)+4,'text-anchor':'start',direction:'rtl'},svg,compact(v)); });
-  let skip=Math.ceil(cats.length/Math.floor((W-padL-padR)/34)); if(even&&skip%2) skip=skip===1?1:skip+1;
+  const skip=Math.ceil(cats.length/Math.max(1,Math.floor((W-padL-padR)/30)));
   cats.forEach((c,i)=>{ if(i%skip===0) el('text',{x:xs(i),y:h-7,'text-anchor':'middle'},svg,c); });
   return {svg,W,h,xs,ys,band,padL,padR,padT,padB};
 }
-
-function lineChart(host, {cats, catTitle, series, mark}){
+function lineChart(host, {cats, catTitle, series}){
   const all=series.flatMap(s=>s.values);
-  const F=frame(host,{cats,min:Math.min(...all),max:Math.max(...all)});
-  const {svg,xs,ys}=F;
+  const F=frame(host,{cats,min:Math.min(...all),max:Math.max(...all)}); const {svg,xs,ys}=F;
   series.forEach(s=>{
     el('path',{d:s.values.map((v,i)=>(i?'L':'M')+xs(i)+' '+ys(v)).join(''),fill:'none',stroke:s.color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
     const last=s.values.length-1;
     el('circle',{cx:xs(last),cy:ys(s.values[last]),r:4,fill:s.color,stroke:css('--card'),'stroke-width':2},svg);
-    if(mark!=null && s.values[mark]!=null) el('circle',{cx:xs(mark),cy:ys(s.values[mark]),r:5.5,fill:s.color,stroke:css('--card'),'stroke-width':2},svg);
   });
   const cross=el('line',{y1:F.padT,y2:F.h-F.padB,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},svg);
   const dots=series.map(s=>el('circle',{r:5,fill:s.color,stroke:css('--card'),'stroke-width':2,visibility:'hidden'},svg));
@@ -353,7 +410,6 @@ function lineChart(host, {cats, catTitle, series, mark}){
   const out=()=>{cross.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));tipHide(host);};
   hit.addEventListener('pointermove',move); hit.addEventListener('pointerdown',move); hit.addEventListener('pointerleave',out);
 }
-
 function stackChart(host, {cats, catTitle, segs, data, foot}){
   const tot=data.map(d=>segs.reduce((s,g)=>s+Math.max(0,d[g.key]),0));
   const F=frame(host,{cats,min:0,max:Math.max(...tot),h:240}); const {svg,xs,ys}=F;
@@ -369,145 +425,199 @@ function stackChart(host, {cats, catTitle, segs, data, foot}){
     hit.addEventListener('pointermove',show); hit.addEventListener('pointerdown',show); hit.addEventListener('pointerleave',()=>tipHide(host));
   });
 }
-
-function colChart(host, {cats, catTitle, values, color, unit}){
-  const F=frame(host,{cats,min:0,max:Math.max(...values,1),padR:34,even:true}); const {svg,xs,ys}=F;
-  const bw=Math.min(24,F.band-2);
-  values.forEach((v,i)=>{
-    const y=ys(v), hgt=ys(0)-y;
-    if(hgt>0) el('path',{d:`M${xs(i)-bw/2} ${ys(0)}V${y+Math.min(4,hgt)}q0 ${-Math.min(4,hgt)} 4 ${-Math.min(4,hgt)}h${bw-8}q4 0 4 ${Math.min(4,hgt)}V${ys(0)}z`,fill:color},svg);
-    const hit=el('rect',{x:xs(i)-F.band/2,y:F.padT,width:F.band,height:F.h-F.padT-F.padB,fill:'transparent'},svg);
-    const show=()=>{ const b=svg.getBoundingClientRect();
-      tipShow(host, xs(i)/F.W*b.width, y/F.h*b.height, `<b>${catTitle(i)}</b>`+tipRow(color,unit,fmt(v))); };
-    hit.addEventListener('pointermove',show); hit.addEventListener('pointerdown',show); hit.addEventListener('pointerleave',()=>tipHide(host));
-  });
+/* شارت دائري: شرايح بفاصل 2px بلون السطح */
+function pieChart(host, {items, title}){
+  const R=70, C=75, tot=items.reduce((s,d)=>s+Math.max(0,d.v),0);
+  const svg=el('svg',{viewBox:'0 0 150 150',role:'img'},host);
+  if(tot<=0){ el('circle',{cx:C,cy:C,r:R,fill:css('--grid')},svg); return; }
+  let a0=-Math.PI/2;
+  items.forEach(d=>{ const v=Math.max(0,d.v); if(v<=0) return;
+    const a1=a0+v/tot*Math.PI*2, big=a1-a0>Math.PI?1:0, pt=a=>(C+R*Math.cos(a))+' '+(C+R*Math.sin(a));
+    const sh = v>=tot*0.9999
+      ? el('circle',{cx:C,cy:C,r:R,fill:d.color},svg)
+      : el('path',{d:`M${C} ${C}L${pt(a0)}A${R} ${R} 0 ${big} 1 ${pt(a1)}Z`,fill:d.color,stroke:css('--card'),'stroke-width':2,'stroke-linejoin':'round'},svg);
+    const mid=(a0+a1)/2;
+    const show=()=>{ const b=svg.getBoundingClientRect(), hb=host.getBoundingClientRect();
+      tipShow(host, b.left-hb.left+(C+R*.6*Math.cos(mid))/150*b.width, b.top-hb.top+(C+R*.6*Math.sin(mid))/150*b.height,
+        `<b>${title}</b>`+tipRow(d.color,d.name,fmt(v))+tipRow('', 'النسبة', pct(v/tot*100))); };
+    sh.addEventListener('pointermove',show); sh.addEventListener('pointerdown',show); sh.addEventListener('pointerleave',()=>tipHide(host));
+    a0=a1; });
 }
 
-function hbarChart(host, {items, color}){
-  host.querySelectorAll('svg,.tip').forEach(n=>n.remove());
-  const W=Math.max(280, host.clientWidth||520), rowH=30, lab=Math.min(170,W*.42), valW=78;
-  const h=items.length*rowH+6, max=Math.max(...items.map(d=>d.v),1), span=W-lab-valW-8;
-  const svg=el('svg',{viewBox:`0 0 ${W} ${h}`,role:'img'},host);
-  items.forEach((d,i)=>{ const y=i*rowH+4, w=Math.max(2,d.v/max*span), x1=W-lab-8;
-    el('text',{x:W,y:y+15,'text-anchor':'start',direction:'rtl',style:'fill:var(--ink)'},svg,d.k);
-    el('path',{d:`M${x1} ${y}H${x1-w+4}q-4 0 -4 4v10q0 4 4 4H${x1}z`,fill:color},svg);
-    el('text',{x:x1-w-6,y:y+15,'text-anchor':'end',class:'v'},svg,fmt(d.v));
-  });
+/* ============ بناء جداول المدخلات (مرة واحدة) ============ */
+let seq=0;
+const inp = (k,step='any') => `<input class="num" type="number" id="p_${k}_${++seq}" data-p="${k}" min="0" step="${step}" inputmode="decimal" aria-label="${k}">`;
+const out = id => `<td class="x" id="${id}"></td>`;
+function buildInputs(){
+  $('tSetup').innerHTML = `<tr><th>البند</th><th>الحالة الأولى</th><th>الحالة الثانية</th></tr>
+    <tr><td>سجل المستثمر الأجنبي</td><td>${inp('reg')}</td><td class="mut">لا يوجد</td></tr>
+    <tr><td>طاولات وكراسي وألعاب وكتب</td><td>${inp('furn')}</td>${out('o_furn')}</tr>
+    <tr><td>توضيبات داخلية</td><td>${inp('fit')}</td>${out('o_fit')}</tr>
+    <tr><td>دفاع مدني ومكتب هندسي (تقدير)</td><td>${inp('civil')}</td><td class="mut">لا يوجد</td></tr>
+    <tr><td>إيجار أول سنة (مقدّم)</td><td>${inp('rent')}</td>${out('o_rent')}</tr>
+    <tr><td>احتياطي مقابل خسائر</td><td>${inp('resA')}</td><td>${inp('resB')}</td></tr>
+    <tr class="sum"><td>إجمالي رأس المال</td>${out('o_capA')}${out('o_capB')}</tr>`;
+  const fx = (name,k,per,note='') => `<tr><td>${name}</td><td>${inp(k)}</td><td class="mut">${per}</td>${out('y_'+k)}<td class="mut">${note}</td></tr>`;
+  $('tFixed').innerHTML = `<tr><th>البند</th><th>القيمة</th><th>الدورية</th><th>الإجمالي في السنة الأولى</th><th>ملاحظة</th></tr>`+
+    fx('الإيجار','rent','سنوي','أول سنة مقدّم ضمن رأس المال')+fx('كهرباء ومياه وإنترنت','util','سنوي')+fx('مستلزمات ونظافة','supp','سنوي')+
+    fx('صيانة وتجديد ألعاب','maint','سنوي')+fx('تسويق','mkt','سنوي','تقدير')+fx('محاسب وإقرارات','acct','سنوي','تقدير')+
+    fx('راتب المديرة','mgr','شهري')+fx('راتب الحارس','guard','شهري')+fx('راتب العاملة','worker','شهري','وافدة')+
+    fx('مقابل مالي ورخصة عمل العاملة','levy','سنوي')+fx('تجديد السجل','renew','سنوي','الأولى فقط، من السنة الثانية')+fx('رسوم الجمعية','assoc','سنوي','الثانية فقط')+
+    `<tr class="sum"><td colspan="3">إجمالي السنة الأولى (الأولى / الثانية)</td><td class="x" id="y_tot"></td><td></td></tr>`;
+  const vr = (name,k,unit,note='') => `<tr><td>${name}</td><td>${inp(k)}</td><td class="mut">${unit}</td><td class="mut">${note}</td></tr>`;
+  $('tVar').innerHTML = `<tr><th>البند</th><th>القيمة</th><th>الوحدة</th><th>ملاحظة</th></tr>`+
+    vr('راتب المدرسة','teacher','ريال شهريًا')+vr('مدرسة لكل','ratio1','طفل','لحد الحد اللي تحته')+vr('الحد','upto','طفل')+vr('بعد الحد، مدرسة لكل','ratio2','طفل')+
+    vr('التأمينات على السعوديين','gosiS','% من الراتب')+vr('التأمينات على الوافدين','gosiX','% من الراتب')+vr('زيادة الرواتب كل سنتين','raise','%')+
+    vr('ضريبة القيمة المضافة','vat','%','الرسم شامل الضريبة')+vr('ضريبة الدخل','tax','% من الربح','الأولى فقط')+vr('الزكاة','zakat','% من الربح','الثانية فقط')+
+    vr('نصيب صاحب الترخيص','owner','% من الصافي','الثانية فقط');
+  $('tRevIn').innerHTML = `<tr><th>البند</th><th>القيمة</th><th>الوحدة</th></tr>
+    <tr><td>الإيراد الشهري من الطفل</td><td>${inp('fee')}</td><td class="mut">ريال، شامل الضريبة</td></tr>
+    <tr><td>الطاقة القصوى</td><td>${inp('cap',1)}</td><td class="mut">طفل</td></tr>
+    <tr><td>شهور من غير إيراد في البداية</td><td>${inp('free',1)}</td><td class="mut">شهر (بحد أقصى 6)</td></tr>`;
+  $('tPlan').innerHTML = `<tr><th>السنة</th><th>النصف الأول %</th><th>النصف الثاني %</th></tr>
+    <tr><td>الأولى</td><td>${inp('o11')}</td><td>${inp('o12')}</td></tr>
+    <tr><td>الثانية</td><td>${inp('o21')}</td><td>${inp('o22')}</td></tr>
+    <tr><td>الثالثة وما بعدها</td><td>${inp('o31')}</td><td>${inp('o32')}</td></tr>`;
 }
+function fillInputs(skip){ document.querySelectorAll('[data-p]').forEach(e=>{ if(e!==skip) e.value=P[e.dataset.p]; }); }
 
-/* ============ الحالة والتحديث ============ */
-const S = {...DEF};
+/* ============ التحديث ============ */
 function legend(id, items){ $(id).innerHTML = items.length>1 ? items.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('') : ''; }
+const sum = (rows,k) => rows.reduce((s,r)=>s+r[k],0);
 
 function render(){
+  const R={a:run('a'), b:run('b')}, col={a:css('--p1'),b:css('--p2')};
   const paths=['a','b'].filter(p=>S[p]);
-  const col={a:css('--p1'),b:css('--p2')};
-  const R={}; paths.forEach(p=>R[p]=run(p,S.occ,S.fee,S.risk));
-  const years=Array.from({length:10},(_,i)=>String(i+1));
-  const riskOn=S.risk>0;
-  const nm=p=>NAME[p]+(p==='b'&&riskOn?' (بعد المخاطرة)':'');
+  const dot = p => `<i style="background:${col[p]}"></i>`;
 
-  // حالة الفلاتر
-  const changed=S.occ!==DEF.occ||S.fee!==DEF.fee||S.risk!==DEF.risk;
+  // حالة الأرقام
+  const changed = Object.keys(PDEF).some(k=>P[k]!==PDEF[k]) || S.occ!==FDEF.occ || S.risk!==FDEF.risk;
+  document.querySelectorAll('[data-state]').forEach(e=>{ e.className='state'+(changed?' changed':'');
+    e.innerHTML = changed ? '<b>أرقام معدّلة</b> عن الحساب الأصلي. زرار «الرجوع للحساب الأصلي» بيرجّع كل حاجة.' : '<b>الحساب الأصلي</b>: مفيش أي رقم متعدّل.'; });
   $('occV').textContent=S.occ+'%'; $('riskV').textContent=S.risk+'%';
-  $('state').className='state'+(changed?' changed':'');
-  $('state').innerHTML=changed?'<b>أرقام معدّلة</b> عن الحساب الأصلي (إشغال 100%، 1,200 ريال للطفل، مخاطرة 0%).':'<b>الحساب الأصلي</b>: إشغال 100% من الخطة، 1,200 ريال للطفل شهريًا، مخاطرة 0%.';
 
-  const cell=v=>`<td class="x${v<0?' neg':''}">${fmt(v)}</td>`;
+  // 1: رأس المال
+  $('capTables').innerHTML = ['a','b'].map(p=>`<div class="card"><div class="cap">${dot(p)}${NAME[p]}</div><div class="scroll"><table>
+    <tr><th>البند</th><th>القيمة</th></tr>`+capitalItems(p).map(r=>`<tr><td>${r[0]}</td>${cell(r[1])}</tr>`).join('')+
+    `<tr class="sum"><td>رأس المال</td>${cell(capitalOf(p))}</tr></table></div></div>`).join('');
 
-  // الكروت
-  const payback=r=>{const i=r.findIndex(x=>x.cum>=0); return i<0?'بعد 10 سنين':'السنة '+(i+1);};
-  const be=p=>{const n=breakeven(p,S.fee); return n==null?'أكثر من 120':n+' طفل';};
-  const K={}; paths.forEach(p=>K[p]=capital(p,S.occ,S.fee));
-  const T=[['رأس المال المطلوب للبداية',p=>fmt(K[p].total),0,p=>'تأسيس '+fmt(K[p].setup)+' + تشغيل '+fmt(K[p].working)],
-           ['تكلفة التأسيس',p=>fmt(SETUP[p]),0],
-           ['صافي السنة الأولى',p=>fmt(R[p][0].cash),p=>R[p][0].cash],
-           ['التراكمي بعد 5 سنين',p=>fmt(R[p][4].cum),p=>R[p][4].cum],
-           ['التراكمي بعد 10 سنين',p=>fmt(R[p][9].cum),p=>R[p][9].cum],
-           ['استرداد التأسيس',p=>payback(R[p]),0],
-           ['نقطة التعادل',p=>be(p),0]];
-  $('tiles').innerHTML=T.map(([k,f,sg,sub])=>`<div class="tile${paths.length===1?' one':''}"><div class="k">${k}</div>`+
-    paths.map(p=>`<div class="row"><i style="background:${col[p]}"></i><span class="n${sg&&sg(p)<0?' neg':''}">${f(p)}</span>${sub?`<small>${sub(p)}</small>`:''}</div>`).join('')+`</div>`).join('');
+  // 2: المصروفات (الخانات المحسوبة)
+  $('o_furn').textContent=fmt(P.furn); $('o_fit').textContent=fmt(P.fit); $('o_rent').textContent=fmt(P.rent);
+  $('o_capA').textContent=fmt(capitalOf('a')); $('o_capB').textContent=fmt(capitalOf('b'));
+  ['rent','util','supp','maint','mkt','acct','levy','assoc'].forEach(k=>$('y_'+k).textContent=fmt(P[k]));
+  ['mgr','guard','worker'].forEach(k=>$('y_'+k).textContent=fmt(P[k]*12));
+  $('y_renew').textContent='0';
+  const fixY = opsYear()+(P.mgr+P.guard+P.worker)*12+P.levy;
+  $('y_tot').textContent = fmt(fixY)+' / '+fmt(fixY+P.assoc);
+  $('tVarSum').innerHTML = `<tr><th>إجمالي 10 سنين</th><th>${NAME.a}</th><th>${NAME.b}</th></tr>`+
+    [['رواتب المدرسات','teach'],['التأمينات الاجتماعية','gosi'],['ضريبة القيمة المضافة','vat']].map(([n,k])=>`<tr><td>${n}</td>${cell(sum(R.a,k))}${cell(sum(R.b,k))}</tr>`).join('')+
+    `<tr><td>ضريبة الدخل / الزكاة</td>${cell(sum(R.a,'tax'))}${cell(sum(R.b,'zakat'))}</tr>`+
+    `<tr><td>نصيب صاحب الترخيص</td><td class="x mut">لا يوجد</td>${cell(sum(R.b,'owner'))}</tr>`;
 
-  // جدول تفصيل رأس المال
-  const X=$('capX'); X.className='plots'+(paths.length>1?' two':''); X.innerHTML='';
-  paths.forEach(p=>{ const k=K[p], shown=k.months.slice(0,24);
-    const d=document.createElement('div'); d.className='plot';
-    d.innerHTML=`<div class="cap"><i style="background:${col[p]}"></i>${NAME[p]}</div><div class="scroll"><table style="min-width:0">`+
-      `<tr><th colspan="2">أولًا: التأسيس (مرة واحدة)</th></tr>`+
-      SETUP_ITEMS[p].map(r=>`<tr><td>${r[0]}</td>${cell(r[1])}</tr>`).join('')+
-      `<tr class="sum"><td>إجمالي التأسيس</td>${cell(k.setup)}</tr></table></div>`+
-      `<div class="scroll"><table style="min-width:430px"><tr><th colspan="6">ثانيًا: تشغيل الشهور الأولى لحد ما الإيراد يغطي المصاريف</th></tr>`+
-      `<tr><th>الشهر</th><th>الأطفال</th><th>صافي الإيراد</th><th>رواتب وتأمينات</th><th>مصاريف أخرى</th><th>فرق الشهر</th></tr>`+
-      (shown.length?shown.map((m,i)=>`<tr><td>${i+1}</td><td>${m.kids}</td>${cell(m.net)}${cell(m.staff)}${cell(m.other)}${cell(m.diff)}</tr>`).join(''):`<tr><td colspan="6">مفيش عجز تشغيل: الإيراد مغطي المصاريف من أول شهر.</td></tr>`)+
-      (k.months.length>24?`<tr><td colspan="6">العجز مستمر لحد الشهر ${k.lowAt}، والمعروض أول 24 شهر بس.</td></tr>`:'')+
-      `</table></div><div class="scroll"><table style="min-width:0"><tr class="sum"><td>إجمالي عجز التشغيل</td>${cell(-k.working)}</tr></table></div>`+
-      `<div class="scroll"><table style="min-width:0"><tr class="sum"><td style="white-space:normal">رأس المال المطلوب للبداية</td>${cell(k.total)}</tr></table></div>`;
-    X.appendChild(d); });
+  // 3: الإيرادات
+  $('revNote').textContent = 'على نسبة إشغال مستهدفة '+S.occ+'% من الخطة (بتتغير من فلتر الداش بورد).';
+  $('tRev').innerHTML = '<tr><th>السنة</th><th>الأطفال (نصف أول / ثاني)</th><th>الإيراد المحصّل</th><th>ضريبة القيمة المضافة</th><th>صافي الإيراد</th></tr>'+
+    R.a.map(r=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}${cell(r.vat)}${cell(r.net)}</tr>`).join('')+
+    `<tr class="sum"><td>الإجمالي</td><td></td>${cell(sum(R.a,'gross'))}${cell(sum(R.a,'vat'))}${cell(sum(R.a,'net'))}</tr>`;
 
-  // أ: الربح السنوي  ب: التراكمي
+  if(!$('pg-dashboard').classList.contains('on')) return;
+
+  // 4: الكروت
+  const one = paths.length===1;
+  const T=[['صافي السنة الأولى',r=>r[0].gross,r=>r[0].cash],['التراكمي بعد 3 سنين',r=>r[2].cumGross,r=>r[2].cum],
+           ['التراكمي بعد 5 سنين',r=>r[4].cumGross,r=>r[4].cum],['التراكمي بعد 10 سنين',r=>r[9].cumGross,r=>r[9].cum]];
+  $('tiles').innerHTML = `<div class="tile${one?' one':''}"><div class="k">رأس المال</div>`+
+      paths.map(p=>`<div class="row">${dot(p)}<span class="n">${fmt(capitalOf(p))}</span></div>`).join('')+`</div>`+
+    T.map(([k,g,n])=>`<div class="tile"><div class="k">${k}</div>`+(one
+      ? (r=>`<div class="dl"><span>الإيراد</span><b>${fmt(g(r))}</b></div><div class="dl"><span>المصروف</span><b>${fmt(g(r)-n(r))}</b></div><div class="dl tot"><span>الصافي</span><b class="${n(r)<0?'neg':''}">${fmt(n(r))}</b></div>`)(R[paths[0]])
+      : paths.map(p=>`<div class="row">${dot(p)}<span class="n${n(R[p])<0?' neg':''}">${fmt(n(R[p]))}</span></div>`).join(''))+`</div>`).join('');
+
+  // الشارتات الدائرية (إجمالي 10 سنين)
+  const C=['--c1','--c2','--c3','--c4','--c5'].map(css);
+  const tot = p => { const r=R[p], s=k=>sum(r,k); return {gross:s('gross'), staff:s('sal')+s('gosi'), ops:s('ops'), setup:s('setup'), levy:s('levy'),
+    vat:s('vat'), tax:s('tax'), zakat:s('zakat'), renew:s('renew'), assoc:s('assoc'), owner:s('owner'), teach:s('teach'), mgrS:s('mgrS'), gw:s('gw'), gosi:s('gosi'), cash:s('cash')}; };
+  const PIES = [
+    {title:'توزيع الإيراد', sub:'الإيراد المحصّل في 10 سنين راح فين', items:t=>[['رواتب وتأمينات',t.staff],['تشغيل وتأسيس',t.ops+t.setup],['ضرائب ورسوم',t.vat+t.tax+t.zakat+t.renew+t.assoc+t.levy],['نصيب صاحب الترخيص',t.owner],['صافي ربحنا',Math.max(0,t.cash)]]},
+    {title:'المصروفات حسب النوع', sub:'تأسيس وثابتة ومتغيرة وضرائب', items:t=>[['تأسيس',t.setup],['ثابتة',t.ops+t.mgrS+t.gw+t.levy+t.renew+t.assoc],['متغيرة',t.teach+t.gosi+t.owner],['ضرائب وزكاة',t.vat+t.tax+t.zakat]]},
+    {title:'الرواتب حسب الوظيفة', sub:'نفس القيمة في الطريقتين', same:true, items:t=>[['المديرة',t.mgrS],['المدرسات',t.teach],['العاملة والحارس',t.gw],['التأمينات',t.gosi]]},
+    {title:'الضرائب والرسوم الحكومية', sub:'اللي بيروح للجهات الحكومية والجمعية', items:t=>[['القيمة المضافة',t.vat],['ضريبة الدخل / الزكاة',t.tax+t.zakat],['تجديد السجل / الجمعية',t.renew+t.assoc],['المقابل المالي',t.levy]]}
+  ];
+  const host=$('pies'); host.innerHTML='';
+  PIES.forEach(pc=>{
+    const shown = pc.same ? [paths[0]] : paths, data = shown.map(p=>pc.items(tot(p)).map(([name,v],i)=>({name,v,color:C[i]})));
+    const card=document.createElement('div'); card.className='card pie';
+    card.innerHTML=`<h3>${pc.title}</h3><div class="sub">${pc.sub}</div><div class="plots${shown.length>1?' two':''}"></div>`;
+    host.appendChild(card);
+    shown.forEach((p,i)=>{ const d=document.createElement('div'); d.className='plot';
+      d.innerHTML = pc.same ? '' : `<div class="cap" style="justify-content:center">${dot(p)}${p==='a'?'الأولى':'الثانية'}</div>`;
+      card.querySelector('.plots').appendChild(d); pieChart(d,{items:data[i],title:pc.title+(pc.same?'':' - '+NAME[p])}); });
+    const sh = d => { const t=d.reduce((s,x)=>s+Math.max(0,x.v),0); return d.map(x=>t>0?Math.max(0,x.v)/t*100:0); };
+    const shares = data.map(sh), keep = data[0].map((x,i)=>data.some(d=>d[i].v>0));
+    const tb=document.createElement('table'); tb.className='pleg';
+    tb.innerHTML = (shown.length>1?`<tr><th></th>${shown.map(p=>`<th>${p==='a'?'الأولى':'الثانية'}</th>`).join('')}</tr>`:'')+
+      data[0].map((x,i)=>keep[i]?`<tr><td><i style="background:${x.color}"></i>${x.name}</td>${shares.map(s=>`<td class="x">${pct(s[i])}</td>`).join('')}</tr>`:'').join('');
+    card.appendChild(tb);
+  });
+
+  // توزيع الإيراد والمصروف
+  const years=Array.from({length:10},(_,i)=>String(i+1));
+  const segs=[{key:'staff',name:'رواتب وتأمينات',color:C[0]},{key:'ops',name:'مصاريف تشغيل',color:C[1]},
+              {key:'gov',name:'ضرائب وزكاة ورسوم',color:C[2]},{key:'owner',name:'نصيب صاحب الترخيص',color:C[3]},{key:'ours',name:'صافي ربحنا',color:C[4]}];
+  legend('lgC',segs.filter(g=>g.key!=='owner'||S.b));
+  const CC=$('chC'); CC.className='plots'+(paths.length>1?' two wrap':''); CC.innerHTML='';
+  paths.forEach(p=>{ const d=document.createElement('div'); d.className='plot';
+    d.innerHTML=`<div class="cap">${dot(p)}${NAME[p]}</div><div class="plot"></div>`; CC.appendChild(d);
+    stackChart(d.lastChild,{cats:years,catTitle:i=>'السنة '+(i+1),segs,
+      data:R[p].map(r=>({staff:r.sal+r.gosi,ops:r.ops,gov:r.vat+r.tax+r.zakat+r.renew+r.assoc+r.levy,owner:r.owner,ours:r.profit,gross:r.gross})),
+      foot:d=>tipRow('', 'الإيراد المحصّل', fmt(d.gross))+(d.ours<0?tipRow('', 'خسارة السنة', fmt(d.ours)):'')}); });
+
+  // الربح السنوي والتراكمي
+  const nm=p=>NAME[p]+(p==='b'&&S.risk>0?' (بعد المخاطرة)':'');
   const sr=k=>paths.map(p=>({name:nm(p),color:col[p],values:R[p].map(r=>r[k])}));
   legend('lgA',sr('cash')); legend('lgB',sr('cum'));
   lineChart($('chA'),{cats:years,catTitle:i=>'السنة '+(i+1),series:sr('cash')});
   lineChart($('chB'),{cats:years,catTitle:i=>'السنة '+(i+1),series:sr('cum')});
 
-  // ج: توزيع الإيراد
-  const segs=[{key:'staff',name:'رواتب وتأمينات',color:css('--c1')},{key:'ops',name:'مصاريف تشغيل',color:css('--c2')},
-              {key:'gov',name:'ضرائب وزكاة ورسوم',color:css('--c3')},{key:'owner',name:'نصيب صاحب الترخيص',color:css('--c4')},
-              {key:'ours',name:'صافي ربحنا',color:css('--c5')}];
-  const used=segs.filter(g=>g.key!=='owner'||S.b);
-  legend('lgC',used);
-  const C=$('chC'); C.className='plots'+(paths.length>1?' two':''); C.innerHTML='';
-  paths.forEach(p=>{ const d=document.createElement('div'); d.className='plot';
-    d.innerHTML=`<div class="cap"><i style="background:${col[p]}"></i>${NAME[p]}</div><div class="plot"></div>`; C.appendChild(d);
-    stackChart(d.lastChild,{cats:years,catTitle:i=>'السنة '+(i+1),segs,
-      data:R[p].map(r=>({staff:r.sal+r.gosi,ops:r.fixed,gov:r.vat+r.tax+r.zakat+r.reg+r.assoc+r.levy,owner:r.owner,ours:r.profit,gross:r.gross})),
-      foot:d=>tipRow('', 'الإيراد المحصّل', fmt(d.gross))+(d.ours<0?tipRow('', 'خسارة السنة', fmt(d.ours)):'')}); });
+  // جدول الشهور الأولى: الطريقتين في نفس الصفوف
+  const M={}; paths.forEach(p=>M[p]=monthsOf(p));
+  const last=Math.max(6,...paths.map(p=>M[p].lowAt)), any=M[paths[0]].rows;
+  $('tMonths').innerHTML = `<tr><th>الشهر</th><th>الأطفال</th><th>صافي الإيراد</th>`+
+    (one?`<th>المصروف</th><th>فرق الشهر</th>`:paths.map(p=>`<th>فرق ${p==='a'?'الأولى':'الثانية'}</th>`).join(''))+`</tr>`+
+    any.slice(0,last).map((m,i)=>`<tr><td>${m.m}</td><td>${m.kids}</td>${cell(m.net)}`+
+      (one?cell(M[paths[0]].rows[i].cost)+cell(m.diff):paths.map(p=>cell(M[p].rows[i].diff)).join(''))+`</tr>`).join('')+
+    `<tr class="sum"><td colspan="${one?4:3}">إجمالي العجز</td>`+paths.map(p=>cell(-M[p].deficit)).join('')+`</tr>`;
 
-  // د: إجمالي البنود
-  const D=$('chD'); D.className='plots'+(paths.length>1?' two':''); D.innerHTML='';
-  paths.forEach(p=>{ const sum=k=>R[p].reduce((s,r)=>s+r[k],0);
-    let items=[['الرواتب',sum('sal')],['التأمينات الاجتماعية',sum('gosi')],['ضريبة القيمة المضافة',sum('vat')],
-      ...FIXED.map(r=>[r[0],r[1]*10]),['مقابل مالي للعاملة',LEVY*10],['التأسيس',SETUP[p]]];
-    if(p==='a') items.push(['ضريبة الدخل 20%',sum('tax')],['تجديد السجل',sum('reg')]);
-    else items.push(['الزكاة',sum('zakat')],['رسوم الجمعية',sum('assoc')],['نصيب صاحب الترخيص 15%',sum('owner')]);
-    items=items.map(([k,v])=>({k,v})).sort((x,y)=>y.v-x.v);
-    const d=document.createElement('div'); d.className='plot';
-    d.innerHTML=`<div class="cap"><i style="background:${col[p]}"></i>${NAME[p]}</div>`; D.appendChild(d);
-    hbarChart(d,{items,color:col[p]}); });
-
-  // هـ: حساسية الإشغال
-  const occs=[]; for(let o=30;o<=100;o+=5) occs.push(o);
-  const sens=paths.map(p=>({name:nm(p),color:col[p],values:occs.map(o=>run(p,o,S.fee,S.risk)[9].cum)}));
-  legend('lgE',sens);
-  lineChart($('chE'),{cats:occs.map(o=>o+'%'),catTitle:i=>'إشغال '+occs[i]+'%',series:sens,mark:occs.indexOf(S.occ)});
-
-  // و: الأطفال
-  const any=R[paths[0]]||run('a',S.occ,S.fee,0);
-  const kids=any.flatMap(r=>r.kids), half=any.flatMap(r=>[String(r.y),'']);
-  colChart($('chF'),{cats:half,catTitle:i=>'السنة '+any[Math.floor(i/2)].y+' - النصف '+(i%2?'الثاني':'الأول'),values:kids,color:css('--neutral'),unit:'عدد الأطفال'});
-
-  // الجدول
+  // الجدول سنة بسنة
   $('tbl').innerHTML='<tr><th>السنة</th><th>الأطفال (نصف أول / ثاني)</th><th>الإيراد المحصّل</th>'+
     paths.map(p=>`<th>صافي ${NAME[p]}</th><th>تراكمي ${NAME[p]}</th>`).join('')+'</tr>'+
-    any.map((r,i)=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}`+paths.map(p=>cell(R[p][i].cash)+cell(R[p][i].cum)).join('')+'</tr>').join('')+
-    `<tr class="sum"><td>الإجمالي</td><td></td>${cell(any.reduce((s,r)=>s+r.gross,0))}`+paths.map(p=>cell(R[p][9].cum)+'<td></td>').join('')+'</tr>';
+    R.a.map((r,i)=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}`+paths.map(p=>cell(R[p][i].cash)+cell(R[p][i].cum)).join('')+'</tr>').join('')+
+    `<tr class="sum"><td>الإجمالي</td><td></td>${cell(sum(R.a,'gross'))}`+paths.map(p=>cell(R[p][9].cum)+'<td></td>').join('')+'</tr>';
 }
 
-function setPath(p){ const other=p==='a'?'b':'a'; if(S[p]&&!S[other]) return; S[p]=!S[p]; sync(); }
-function sync(){ $('pA').classList.toggle('on',S.a); $('pB').classList.toggle('on',S.b);
-  $('pA').setAttribute('aria-pressed',S.a); $('pB').setAttribute('aria-pressed',S.b);
-  $('occ').value=S.occ; $('risk').value=S.risk; if(document.activeElement!==$('fee')) $('fee').value=S.fee; render(); }
+/* ============ التنقل والأحداث ============ */
+const PAGES=['capital','expenses','revenue','dashboard','notes'];
+function route(){ const h=location.hash.slice(1), pg=PAGES.includes(h)?h:'capital';
+  PAGES.forEach(p=>$('pg-'+p).classList.toggle('on',p===pg));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pg));
+  render(); }
+function syncFilters(){ $('pA').classList.toggle('on',S.a); $('pB').classList.toggle('on',S.b);
+  $('pA').setAttribute('aria-pressed',S.a); $('pB').setAttribute('aria-pressed',S.b); $('occ').value=S.occ; $('risk').value=S.risk; }
+function setPath(p){ const o=p==='a'?'b':'a'; if(S[p]&&!S[o]) return; S[p]=!S[p]; syncFilters(); render(); }
+
+buildInputs(); fillInputs(); syncFilters();
 $('pA').onclick=()=>setPath('a'); $('pB').onclick=()=>setPath('b');
-$('occ').oninput=e=>{S.occ=+e.target.value; sync();};
-$('risk').oninput=e=>{S.risk=+e.target.value; sync();};
-$('fee').oninput=e=>{const v=+e.target.value; if(v>0){S.fee=v; sync();}};
-$('fee').onblur=()=>{$('fee').value=S.fee;};
-$('reset').onclick=()=>{Object.assign(S,DEF); $('fee').value=DEF.fee; sync();};
+$('occ').oninput=e=>{S.occ=+e.target.value; render();};
+$('risk').oninput=e=>{S.risk=+e.target.value; render();};
+document.addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.p; if(!k) return;
+  const v=parseFloat(e.target.value); if(!isFinite(v)||v<0||(MIN1.includes(k)&&v<1)) return;
+  P[k]=v; fillInputs(e.target); save(); render(); });
+document.addEventListener('focusout',e=>{ const k=e.target.dataset&&e.target.dataset.p; if(k) e.target.value=P[k]; });
+document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{ Object.assign(P,PDEF); Object.assign(S,FDEF); fillInputs(); syncFilters(); save(); render(); });
+addEventListener('hashchange',route);
 let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(render,120);});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
 document.fonts && document.fonts.ready.then(render);
-sync();
+route();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

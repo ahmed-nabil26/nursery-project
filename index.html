@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دراسة جدوى مركز ضيافة أطفال - أبها</title>
-<meta name="claude:search" content="دراسة جدوى لمركز ضيافة أطفال في أبها تقارن بين طريقتين للاستثمار على 10 سنين. فيها فهرس جانبي بخمس صفحات: رأس المال، المصروفات، الإيرادات، الداش بورد، والافتراضات. المصروفات والإيرادات جداول قابلة للتعديل، والداش بورد فيه كروت وشارتات دائرية وخطية وجدول سنة بسنة مع فلاتر وزرار رجوع للحساب الأصلي. داش بورد مالي تفاعلي بالعربي.">
+<meta name="claude:search" content="دراسة جدوى لمركز ضيافة أطفال في أبها تقارن بين طريقتين للاستثمار على 10 سنين. فيها فهرس جانبي بست صفحات: رأس المال، المصروفات، الإيرادات، الإحصائيات، التقرير، والافتراضات. المصروفات والإيرادات جداول قابلة للتعديل، والإحصائيات فيه كروت وشارتات دائرية وخطية وجدول سنة بسنة مع فلاتر وزرار رجوع للحساب الأصلي. داش بورد مالي تفاعلي بالعربي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -140,6 +140,7 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
 .notes{margin:8px 0 0;padding-inline-start:18px;color:var(--muted);font-size:12.5px;line-height:1.9}
 .notes b{color:var(--ink)}
 .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8}
+@media print{.index,.tools,.reset,.bar{display:none!important}.shell{display:block;padding:0}.card{box-shadow:none;break-inside:avoid}.scroll{overflow:visible}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -150,8 +151,9 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
   <a href="#capital"><span>1</span>رأس المال</a>
   <a href="#expenses"><span>2</span>المصروفات</a>
   <a href="#revenue"><span>3</span>الإيرادات</a>
-  <a href="#dashboard"><span>4</span>الداش بورد</a>
-  <a href="#notes"><span>5</span>الافتراضات</a>
+  <a href="#dashboard"><span>4</span>الإحصائيات</a>
+  <a href="#report"><span>5</span>التقرير</a>
+  <a href="#notes"><span>6</span>الافتراضات</a>
 </nav>
 
 <main>
@@ -171,7 +173,7 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
 <!-- ============ 2: المصروفات ============ -->
 <section class="page" id="pg-expenses">
   <h2>المصروفات</h2>
-  <div class="sub">عدّل أي رقم والداش بورد وباقي الصفحات تتحدّث على طول. التعديل بيتحفظ على الجهاز ده بس.</div>
+  <div class="sub">عدّل أي رقم والإحصائيات وباقي الصفحات تتحدّث على طول. التعديل بيتحفظ على الجهاز ده بس.</div>
   <div class="bar"><div class="state" data-state></div><button class="reset" data-reset>الرجوع للحساب الأصلي</button></div>
   <div class="stackv">
     <div class="card"><h3>مصاريف التأسيس</h3><div class="sub">مرة واحدة في البداية، وهي اللي بتكوّن رأس المال</div><div class="scroll"><table id="tSetup"></table></div></div>
@@ -193,7 +195,7 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
   <div class="card" style="margin-top:12px"><h3>الإيراد سنة بسنة</h3><div class="sub" id="revNote"></div><div class="scroll"><table class="wide" id="tRev"></table></div></div>
 </section>
 
-<!-- ============ 4: الداش بورد ============ -->
+<!-- ============ 4: الإحصائيات ============ -->
 <section class="page" id="pg-dashboard">
   <section class="tools" aria-label="الفلاتر">
     <div class="fld" style="flex:0 1 auto">
@@ -256,7 +258,14 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
   </div>
 </section>
 
-<!-- ============ 5: الافتراضات ============ -->
+<!-- ============ 5: التقرير ============ -->
+<section class="page" id="pg-report">
+  <h2>تقرير دراسة الجدوى</h2>
+  <div class="sub" id="repSub"></div>
+  <div class="stackv" id="report"></div>
+</section>
+
+<!-- ============ 6: الافتراضات ============ -->
 <section class="page" id="pg-notes">
   <h2>الافتراضات واللي مش داخل في الحساب</h2>
   <div class="card">
@@ -515,11 +524,12 @@ function render(){
     `<tr><td>نصيب صاحب الترخيص</td><td class="x mut">لا يوجد</td>${cell(sum(R.b,'owner'))}</tr>`;
 
   // 3: الإيرادات
-  $('revNote').textContent = 'على نسبة إشغال مستهدفة '+S.occ+'% من الخطة (بتتغير من فلتر الداش بورد).';
+  $('revNote').textContent = 'على نسبة إشغال مستهدفة '+S.occ+'% من الخطة (بتتغير من فلتر الإحصائيات).';
   $('tRev').innerHTML = '<tr><th>السنة</th><th>الأطفال (نصف أول / ثاني)</th><th>الإيراد المحصّل</th><th>ضريبة القيمة المضافة</th><th>صافي الإيراد</th></tr>'+
     R.a.map(r=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}${cell(r.vat)}${cell(r.net)}</tr>`).join('')+
     `<tr class="sum"><td>الإجمالي</td><td></td>${cell(sum(R.a,'gross'))}${cell(sum(R.a,'vat'))}${cell(sum(R.a,'net'))}</tr>`;
 
+  if($('pg-report').classList.contains('on')) renderReport(R, changed);
   if(!$('pg-dashboard').classList.contains('on')) return;
 
   // 4: الكروت
@@ -594,8 +604,82 @@ function render(){
     `<tr class="sum"><td>الإجمالي</td><td></td>${cell(sum(R.a,'gross'))}`+paths.map(p=>cell(R[p][9].cum)+'<td></td>').join('')+'</tr>';
 }
 
+/* ============ التقرير ============ */
+function renderReport(R, changed){
+  const mut='<td class="x mut">لا يوجد</td>', c2=v=>v==null?mut:cell(v);
+  const row=(k,a,b)=>`<tr><td>${k}</td>${c2(a)}${c2(b)}</tr>`, srow=(k,a,b)=>`<tr class="sum"><td>${k}</td>${c2(a)}${c2(b)}</tr>`;
+  const hd=`<tr><th>البند</th><th>${NAME.a}</th><th>${NAME.b}</th></tr>`;
+  const card=(t,sub,body)=>`<div class="card"><h3>${t}</h3>${sub?`<div class="sub">${sub}</div>`:''}${body}</div>`;
+  const T=(html,cls='')=>`<div class="scroll"><table class="${cls}">${html}</table></div>`;
+  const A=R.a, B=R.b, sa=k=>sum(A,k), sb=k=>sum(B,k);
+  const lead=d=>Math.round(d)===0?'الطريقتين متساويتين':(d>0?NAME.b:NAME.a)+' تسبق بـ '+fmt(Math.abs(d))+' ريال';
+  $('repSub').textContent=(changed?'الأرقام حسب تعديلاتك على الحساب الأصلي':'الأرقام حسب الحساب الأصلي')+' · نسبة الإشغال المستهدفة '+S.occ+'% من الخطة'+(S.risk>0?' · مخاطرة الطريقة الثانية '+S.risk+'% سنويًا':'');
+
+  // 1: الملخص
+  let h=card('1. ملخص الأرقام','',T(hd+
+    row('رأس المال المطلوب للبداية',capitalOf('a'),capitalOf('b'))+
+    row('صافي السنة الأولى',A[0].cash,B[0].cash)+row('التراكمي بعد 3 سنين',A[2].cum,B[2].cum)+
+    row('التراكمي بعد 5 سنين',A[4].cum,B[4].cum)+row('التراكمي بعد 10 سنين',A[9].cum,B[9].cum)+
+    row('متوسط صافي الربح السنوي (10 سنين)',A[9].cum/10,B[9].cum/10))+
+    `<ul class="notes"><li><b>بعد 5 سنين:</b> ${lead(B[4].cum-A[4].cum)}.</li><li><b>بعد 10 سنين:</b> ${lead(B[9].cum-A[9].cum)}.</li>`+
+    `<li><b>الصافي</b> هو نصيبنا بعد كل المصاريف والضرائب، والسنة الأولى بعد خصم التأسيس.</li></ul>`);
+
+  // 2: أساس الدراسة
+  h+=card('2. أساس الدراسة','',`<ul class="notes">
+    <li><b>النشاط:</b> مركز ضيافة أطفال في أبها، بطاقة قصوى ${fmt(P.cap)} طفل.</li>
+    <li><b>الرسم:</b> ${fmt(P.fee)} ريال شهريًا للطفل شامل ضريبة القيمة المضافة ${P.vat}%.</li>
+    <li><b>خطة الإشغال:</b> السنة الأولى ${P.o11}% ثم ${P.o12}%، الثانية ${P.o21}% ثم ${P.o22}%، ومن الثالثة ${P.o31}% ثم ${P.o32}%. أول ${P.free} شهر من غير إيراد.</li>
+    <li><b>الطريقة الأولى:</b> مستثمر أجنبي 100%، ضريبة دخل ${P.tax}% من الربح.</li>
+    <li><b>الطريقة الثانية:</b> الترخيص باسم سعودي عن طريق الجمعية، زكاة ${P.zakat}%، و${P.owner}% من الصافي لصاحب الترخيص.</li>
+    <li><b>الكوادر:</b> مديرة، حارس، عاملة، ومدرسة لكل ${P.ratio1} أطفال لحد ${P.upto} طفل وبعدها مدرسة لكل ${P.ratio2}. الرواتب بتزيد ${P.raise}% كل سنتين.</li></ul>`);
+
+  // 3: رأس المال
+  h+=card('3. رأس المال','بيتدفع مرة واحدة في البداية',T(hd+
+    row('سجل المستثمر الأجنبي',P.reg,null)+row('طاولات وكراسي وألعاب وكتب',P.furn,P.furn)+row('توضيبات داخلية',P.fit,P.fit)+
+    row('دفاع مدني ومكتب هندسي (تقدير)',P.civil,null)+row('إيجار أول سنة (مقدّم)',P.rent,P.rent)+row('احتياطي مقابل خسائر',P.resA,P.resB)+
+    srow('رأس المال',capitalOf('a'),capitalOf('b'))));
+
+  // 4: الإيرادات
+  h+=card('4. الإيرادات سنة بسنة','واحدة في الطريقتين',T('<tr><th>السنة</th><th>الأطفال (نصف أول / ثاني)</th><th>الإيراد المحصّل</th><th>ضريبة القيمة المضافة</th><th>صافي الإيراد</th></tr>'+
+    A.map(r=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}${cell(r.vat)}${cell(r.net)}</tr>`).join('')+
+    `<tr class="sum"><td>الإجمالي</td><td></td>${cell(sa('gross'))}${cell(sa('vat'))}${cell(sa('net'))}</tr>`,'wide'));
+
+  // 5: المصروفات في 10 سنين
+  const E=[['راتب المديرة',sa('mgrS'),sb('mgrS')],['رواتب المدرسات',sa('teach'),sb('teach')],['راتب العاملة والحارس',sa('gw'),sb('gw')],
+    ['التأمينات الاجتماعية',sa('gosi'),sb('gosi')],['الإيجار',P.rent*10,P.rent*10],['كهرباء ومياه وإنترنت',P.util*10,P.util*10],
+    ['مستلزمات ونظافة',P.supp*10,P.supp*10],['صيانة وتجديد ألعاب',P.maint*10,P.maint*10],['تسويق',P.mkt*10,P.mkt*10],['محاسب وإقرارات',P.acct*10,P.acct*10],
+    ['مقابل مالي ورخصة عمل العاملة',sa('levy'),sb('levy')],['تجديد السجل',sa('renew'),null],['رسوم الجمعية',null,sb('assoc')],
+    ['ضريبة القيمة المضافة',sa('vat'),sb('vat')],['ضريبة الدخل',sa('tax'),null],['الزكاة',null,sb('zakat')],['نصيب صاحب الترخيص',null,sb('owner')],
+    ['التأسيس (من غير الإيجار والاحتياطي)',sa('setup'),sb('setup')]];
+  h+=card('5. المصروفات في 10 سنين','كل بند بإجماليه',T(hd+E.map(r=>row(...r)).join('')+
+    srow('إجمالي المصروفات',E.reduce((t,r)=>t+(r[1]||0),0),E.reduce((t,r)=>t+(r[2]||0),0))));
+
+  // 6: الأرباح سنة بسنة
+  h+=card('6. الأرباح سنة بسنة','المصروف هو كل اللي اتخصم من الإيراد المحصّل',T(
+    `<tr><th>السنة</th><th>الإيراد المحصّل</th><th>مصروف الأولى</th><th>صافي الأولى</th><th>تراكمي الأولى</th><th>مصروف الثانية</th><th>صافي الثانية</th><th>تراكمي الثانية</th></tr>`+
+    A.map((r,i)=>`<tr><td>${r.y}</td>${cell(r.gross)}${cell(r.gross-r.cash)}${cell(r.cash)}${cell(r.cum)}${cell(B[i].gross-B[i].cash)}${cell(B[i].cash)}${cell(B[i].cum)}</tr>`).join('')+
+    `<tr class="sum"><td>الإجمالي</td>${cell(sa('gross'))}${cell(sa('gross')-A[9].cum)}${cell(A[9].cum)}<td></td>${cell(sb('gross')-B[9].cum)}${cell(B[9].cum)}<td></td></tr>`,'wide'));
+
+  // 7: الشهور الأولى
+  const MA=monthsOf('a'), MB=monthsOf('b'), last=Math.max(6,MA.lowAt,MB.lowAt);
+  h+=card('7. تشغيل الشهور الأولى','فرق كل شهر = صافي الإيراد ناقص مصاريف التشغيل، قبل الضريبة والزكاة',T(
+    `<tr><th>الشهر</th><th>الأطفال</th><th>صافي الإيراد</th><th>مصروف الأولى</th><th>فرق الأولى</th><th>مصروف الثانية</th><th>فرق الثانية</th></tr>`+
+    MA.rows.slice(0,last).map((m,i)=>`<tr><td>${m.m}</td><td>${m.kids}</td>${cell(m.net)}${cell(m.cost)}${cell(m.diff)}${cell(MB.rows[i].cost)}${cell(MB.rows[i].diff)}</tr>`).join('')+
+    `<tr class="sum"><td colspan="4">إجمالي العجز</td>${cell(-MA.deficit)}<td></td>${cell(-MB.deficit)}</tr>`,'wide'));
+
+  // 8: الحالات اللي بره القاعدة
+  h+=card('8. اللي مش داخل في الحساب ومحتاج تأكيد','',`<ul class="notes">
+    <li><b>أرقام تقديرية:</b> التسويق، المحاسب، الدفاع المدني والمكتب الهندسي، والاحتياطي مقابل خسائر.</li>
+    <li><b>مش محسوب:</b> التأمين الطبي للموظفين، إقامة العاملة، أي زيادة في الإيجار أو رسم الطفل، وأي اشتراك خدمات سنوي فوق تجديد السجل.</li>
+    <li><b>الاتجاه:</b> الرواتب بتزيد كل سنتين والرسم ثابت، فالربح السنوي بينزل مع الوقت لو الرسم مزادش.</li>
+    <li><b>مخاطرة الطريقة الثانية:</b> الترخيص باسم شخص تاني، فالأرباح معتمدة على استمرار الاتفاق. ${S.risk>0?'محسوب عليها احتمال انتهاء '+S.risk+'% سنويًا.':'مش محسوب عليها أي احتمال انتهاء في الأرقام دي.'}</li>
+    <li><b>محتاج تأكيد رسمي:</b> أهلية المستثمر الأجنبي لترخيص النشاط من وزارة الموارد البشرية، إعفاءات الجمعية، وعقد التشغيل في الطريقة الثانية (مراجعة محامي بسبب نظام مكافحة التستر).</li>
+    <li>باقي التفاصيل في صفحة الافتراضات.</li></ul>`);
+  $('report').innerHTML=h;
+}
+
 /* ============ التنقل والأحداث ============ */
-const PAGES=['capital','expenses','revenue','dashboard','notes'];
+const PAGES=['capital','expenses','revenue','dashboard','report','notes'];
 function route(){ const h=location.hash.slice(1), pg=PAGES.includes(h)?h:'capital';
   PAGES.forEach(p=>$('pg-'+p).classList.toggle('on',p===pg));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pg));

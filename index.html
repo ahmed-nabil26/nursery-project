@@ -86,6 +86,9 @@ td .num{width:120px;padding:6px 8px;direction:ltr;text-align:right}
 .n{font-size:20px;font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .n.neg{color:var(--hit-ink)}
 .tile.one .row .n{font-size:24px}
+.occ{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);font-weight:600}
+.occ b{color:var(--ink)}
+.occ.off input{opacity:.45}
 .dl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.9}
 .dl b{color:var(--ink);font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .dl.tot{border-top:1.5px solid var(--ink);margin-top:4px;padding-top:4px;color:var(--ink);font-weight:700}
@@ -177,7 +180,7 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
   <div class="bar"><div class="state" data-state></div><button class="reset" data-reset>الرجوع للحساب الأصلي</button></div>
   <div class="stackv">
     <div class="card"><h3>مصاريف التأسيس</h3><div class="sub">مرة واحدة في البداية، وهي اللي بتكوّن رأس المال</div><div class="scroll"><table id="tSetup"></table></div></div>
-    <div class="card"><h3>المصاريف الثابتة</h3><div class="sub">مبتتغيرش بعدد الأطفال. الرواتب بتزيد بنسبة الزيادة كل سنتين</div><div class="scroll"><table id="tFixed"></table></div></div>
+    <div class="card"><h3>المصاريف الثابتة</h3><div class="sub">مبتتغيرش بعدد الأطفال. الرواتب ثابتة إلا لو حطيت نسبة زيادة في المصاريف المتغيرة</div><div class="scroll"><table id="tFixed"></table></div></div>
     <div class="card"><h3>المصاريف المتغيرة</h3><div class="sub">بتتغير بعدد الأطفال أو بالإيراد أو بالربح</div><div class="scroll"><table id="tVar"></table></div>
       <div class="scroll"><table id="tVarSum"></table></div></div>
   </div>
@@ -205,10 +208,13 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
         <button class="chip b" id="pB" aria-pressed="false"><i></i>الثانية</button>
       </div>
     </div>
-    <label class="fld">
-      <span>نسبة الإشغال المستهدفة: <b id="occV">100%</b></span>
-      <input type="range" id="occ" min="30" max="100" step="5" value="100">
-    </label>
+    <div class="fld" style="flex:0 1 auto">
+      <span>أساس حساب الإشغال</span>
+      <div class="chips">
+        <button class="chip on" id="mPlan" aria-pressed="true">حسب جدول الإيرادات</button>
+        <button class="chip" id="mBars" aria-pressed="false">حسب شرايط الكروت</button>
+      </div>
+    </div>
     <label class="fld" style="flex:1 1 130px">
       <span>الإيراد الشهري من الطفل (ريال)</span>
       <input class="num" type="number" id="fee" data-p="fee" min="1" step="50" inputmode="numeric">
@@ -221,7 +227,13 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
     <div class="state" data-state></div>
   </section>
 
-  <section class="tiles" id="tiles"></section>
+  <section class="tiles" id="tiles">
+    <div class="tile"><div class="k">رأس المال</div><div id="tv0"></div></div>
+    <div class="tile"><div class="k">صافي السنة الأولى</div><div id="tv1"></div><label class="occ" id="ol1"><span>إشغال السنة 1: <b id="ov1"></b></span><input type="range" id="o1" min="10" max="100" step="5"></label></div>
+    <div class="tile"><div class="k">التراكمي بعد 3 سنين</div><div id="tv2"></div><label class="occ" id="ol2"><span>إشغال السنة 2 و3: <b id="ov2"></b></span><input type="range" id="o2" min="10" max="100" step="5"></label></div>
+    <div class="tile"><div class="k">التراكمي بعد 5 سنين</div><div id="tv3"></div><label class="occ" id="ol3"><span>إشغال السنة 4 و5: <b id="ov3"></b></span><input type="range" id="o3" min="10" max="100" step="5"></label></div>
+    <div class="tile"><div class="k">التراكمي بعد 10 سنين</div><div id="tv4"></div><label class="occ" id="ol4"><span>إشغال السنين 6 لـ 10: <b id="ov4"></b></span><input type="range" id="o4" min="10" max="100" step="5"></label></div>
+  </section>
 
   <section class="grid pies" id="pies"></section>
 
@@ -271,10 +283,10 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
   <div class="card">
     <ul class="notes">
       <li><b>رأس المال:</b> بنود التأسيس + إيجار أول سنة مقدّم + احتياطي مقابل خسائر. مبيتأثرش بنسبة الإشغال ولا بالمصاريف الثابتة والمتغيرة.</li>
-      <li><b>الاحتياطي مقابل خسائر:</b> القيمة الأصلية هي خسارة أول 6 شهور حسب الخطة (60,789 للأولى و67,289 للثانية). رقم تقديري وتقدر تغيّره من صفحة المصروفات.</li>
+      <li><b>الاحتياطي مقابل خسائر:</b> 30,000 للأولى و60,000 للثانية، رقم محدد من صاحب الدراسة. عجز أول 6 شهور المحسوب حسب الخطة 60,789 للأولى و67,289 للثانية.</li>
       <li><b>إيجار أول سنة:</b> ظاهر في رأس المال لأنه بيتدفع مقدّم، ومحسوب مرة واحدة بس في الأرباح كمصروف السنة الأولى.</li>
-      <li><b>الإشغال:</b> السنة الأولى 30% ثم 80%، الثانية 70% ثم 90%، ومن الثالثة 90% ثم 100% (كل نصف سنة ثابت). أول شهر من غير إيراد. فلتر الإشغال بيضرب الخطة دي في النسبة المختارة.</li>
-      <li><b>الرواتب:</b> مديرة 5,000، مدرسة 4,500، عاملة وحارس 4,000 للاتنين، وزيادة 10% كل سنتين. مدرسة لكل 10 أطفال لحد 60 طفل، وبعدها مدرسة لكل 15.</li>
+      <li><b>الإشغال:</b> السنة الأولى 30% ثم 80%، الثانية 70% ثم 90%، ومن الثالثة 90% ثم 100% (كل نصف سنة ثابت). أول شهر من غير إيراد. ده أساس «حسب جدول الإيرادات». في أساس «حسب شرايط الكروت» كل شريط بيحدد إشغال ثابت لسنين الكارت بتاعه.</li>
+      <li><b>الرواتب:</b> مديرة 5,000، مدرسة 4,500، عاملة وحارس 4,000 للاتنين، من غير زيادة سنوية. مدرسة لكل 10 أطفال لحد 60 طفل، وبعدها مدرسة لكل 15.</li>
       <li><b>التأمينات الاجتماعية:</b> 11.75% على السعوديين و2% على العاملة الوافدة، مع 8,500 ريال سنويًا مقابل مالي ورخصة عمل للعاملة. النسبة للمشتركين الجدد ممكن تكون أعلى.</li>
       <li><b>أرقام تقديرية:</b> التسويق، المحاسب، الدفاع المدني والمكتب الهندسي، والاحتياطي.</li>
       <li><b>القيمة المضافة:</b> 15% ومحسوبة على إن رسم الطفل شامل الضريبة.</li>
@@ -293,25 +305,30 @@ tr.sum td{font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--ca
 <script>
 /* ============ المدخلات الأصلية ============ */
 const PDEF = {
-  reg:30000, furn:20000, fit:10000, civil:80000, rent:70000, resA:60789, resB:67289,
+  reg:30000, furn:20000, fit:10000, civil:70000, rent:70000, resA:30000, resB:60000,
   util:20000, supp:20000, maint:5000, mkt:6000, acct:8000,
   mgr:5000, guard:2000, worker:2000, levy:8500, renew:2000, assoc:13000,
-  teacher:4500, ratio1:10, upto:60, ratio2:15, gosiS:11.75, gosiX:2, raise:10,
+  teacher:4500, ratio1:10, upto:60, ratio2:15, gosiS:11.75, gosiX:2, raise:0,
   vat:15, tax:20, zakat:2.5, owner:15,
   fee:1200, cap:120, free:1, o11:30, o12:80, o21:70, o22:90, o31:90, o32:100
 };
 const MIN1 = ['ratio1','ratio2','cap','fee'];           // قيم لازم تبقى 1 على الأقل
-const FDEF = {a:true, b:false, occ:100, risk:0};
+const FDEF = {a:true, b:false, risk:0, mode:'plan'};
 const P = {...PDEF}, S = {...FDEF};
 const NAME = {a:'الطريقة الأولى', b:'الطريقة الثانية'};
-const KEY = 'nursery-feasibility-v2';
+const KEY = 'nursery-feasibility-v3';
 try{ const saved = JSON.parse(localStorage.getItem(KEY)||'{}');
   for(const k in PDEF) if(typeof saved[k]==='number' && isFinite(saved[k]) && saved[k]>=0) P[k]=saved[k]; }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} };
 
 /* ============ النموذج المالي ============ */
 const planOf = y => y===1 ? [P.o11,P.o12] : y===2 ? [P.o21,P.o22] : [P.o31,P.o32];
-const kidsOf = (y,i) => Math.min(P.cap, Math.round(P.cap*planOf(y)[i]/100*S.occ/100));
+const PERIOD = y => y===1 ? 1 : y<=3 ? 2 : y<=5 ? 3 : 4;                 // شريط كل كارت بيتحكم في أنهي سنين
+const BARS = ['السنة 1','السنة 2 و3','السنة 4 و5','السنين 6 لـ 10'];
+const r5 = v => Math.max(10, Math.min(100, Math.round(v/5)*5));
+function planAvg(){ S.o1=r5((P.o11+P.o12)/2); S.o2=r5((P.o21+P.o22+P.o31+P.o32)/4); S.o3=r5((P.o31+P.o32)/2); S.o4=S.o3; }
+const occText = () => BARS.map((n,i)=>n+' '+S['o'+(i+1)]+'%').join('، ');
+const kidsOf = (y,i) => Math.min(P.cap, Math.round(P.cap*(S.mode==='bars' ? S['o'+PERIOD(y)] : planOf(y)[i])/100));
 const teachers = n => Math.ceil(Math.min(n,P.upto)/P.ratio1) + Math.ceil(Math.max(n-P.upto,0)/P.ratio2);
 const opsYear = () => P.rent+P.util+P.supp+P.maint+P.mkt+P.acct;
 const setupSpend = p => p==='a' ? P.reg+P.furn+P.fit+P.civil : P.furn+P.fit;   // اللي بيتخصم من ربح السنة الأولى
@@ -500,10 +517,10 @@ function render(){
   const dot = p => `<i style="background:${col[p]}"></i>`;
 
   // حالة الأرقام
-  const changed = Object.keys(PDEF).some(k=>P[k]!==PDEF[k]) || S.occ!==FDEF.occ || S.risk!==FDEF.risk;
+  const changed = Object.keys(PDEF).some(k=>P[k]!==PDEF[k]) || S.risk!==FDEF.risk || S.mode!==FDEF.mode;
   document.querySelectorAll('[data-state]').forEach(e=>{ e.className='state'+(changed?' changed':'');
     e.innerHTML = changed ? '<b>أرقام معدّلة</b> عن الحساب الأصلي. زرار «الرجوع للحساب الأصلي» بيرجّع كل حاجة.' : '<b>الحساب الأصلي</b>: مفيش أي رقم متعدّل.'; });
-  $('occV').textContent=S.occ+'%'; $('riskV').textContent=S.risk+'%';
+  $('riskV').textContent=S.risk+'%';
 
   // 1: رأس المال
   $('capTables').innerHTML = ['a','b'].map(p=>`<div class="card"><div class="cap">${dot(p)}${NAME[p]}</div><div class="scroll"><table>
@@ -524,7 +541,7 @@ function render(){
     `<tr><td>نصيب صاحب الترخيص</td><td class="x mut">لا يوجد</td>${cell(sum(R.b,'owner'))}</tr>`;
 
   // 3: الإيرادات
-  $('revNote').textContent = 'على نسبة إشغال مستهدفة '+S.occ+'% من الخطة (بتتغير من فلتر الإحصائيات).';
+  $('revNote').textContent = S.mode==='bars' ? 'الإشغال حسب شرايط الكروت في صفحة الإحصائيات: '+occText()+'.' : 'الإشغال حسب خطة الإشغال اللي فوق.';
   $('tRev').innerHTML = '<tr><th>السنة</th><th>الأطفال (نصف أول / ثاني)</th><th>الإيراد المحصّل</th><th>ضريبة القيمة المضافة</th><th>صافي الإيراد</th></tr>'+
     R.a.map(r=>`<tr><td>${r.y}</td><td>${r.kids[0]} / ${r.kids[1]}</td>${cell(r.gross)}${cell(r.vat)}${cell(r.net)}</tr>`).join('')+
     `<tr class="sum"><td>الإجمالي</td><td></td>${cell(sum(R.a,'gross'))}${cell(sum(R.a,'vat'))}${cell(sum(R.a,'net'))}</tr>`;
@@ -536,11 +553,14 @@ function render(){
   const one = paths.length===1;
   const T=[['صافي السنة الأولى',r=>r[0].gross,r=>r[0].cash],['التراكمي بعد 3 سنين',r=>r[2].cumGross,r=>r[2].cum],
            ['التراكمي بعد 5 سنين',r=>r[4].cumGross,r=>r[4].cum],['التراكمي بعد 10 سنين',r=>r[9].cumGross,r=>r[9].cum]];
-  $('tiles').innerHTML = `<div class="tile${one?' one':''}"><div class="k">رأس المال</div>`+
-      paths.map(p=>`<div class="row">${dot(p)}<span class="n">${fmt(capitalOf(p))}</span></div>`).join('')+`</div>`+
-    T.map(([k,g,n])=>`<div class="tile"><div class="k">${k}</div>`+(one
+  $('tv0').parentNode.classList.toggle('one',one);
+  $('tv0').innerHTML = paths.map(p=>`<div class="row">${dot(p)}<span class="n">${fmt(capitalOf(p))}</span></div>`).join('');
+  T.forEach(([k,g,n],i)=>{ $('tv'+(i+1)).innerHTML = one
       ? (r=>`<div class="dl"><span>الإيراد</span><b>${fmt(g(r))}</b></div><div class="dl"><span>المصروف</span><b>${fmt(g(r)-n(r))}</b></div><div class="dl tot"><span>الصافي</span><b class="${n(r)<0?'neg':''}">${fmt(n(r))}</b></div>`)(R[paths[0]])
-      : paths.map(p=>`<div class="row">${dot(p)}<span class="n${n(R[p])<0?' neg':''}">${fmt(n(R[p]))}</span></div>`).join(''))+`</div>`).join('');
+      : paths.map(p=>`<div class="row">${dot(p)}<span class="n${n(R[p])<0?' neg':''}">${fmt(n(R[p]))}</span></div>`).join('');
+    const bars=S.mode==='bars';
+    $('ol'+(i+1)).classList.toggle('off',!bars); $('ov'+(i+1)).textContent = bars ? S['o'+(i+1)]+'%' : 'حسب جدول الإيرادات';
+    if(document.activeElement!==$('o'+(i+1))) $('o'+(i+1)).value=S['o'+(i+1)]; });
 
   // الشارتات الدائرية (إجمالي 10 سنين)
   const C=['--c1','--c2','--c3','--c4','--c5'].map(css);
@@ -613,7 +633,7 @@ function renderReport(R, changed){
   const T=(html,cls='')=>`<div class="scroll"><table class="${cls}">${html}</table></div>`;
   const A=R.a, B=R.b, sa=k=>sum(A,k), sb=k=>sum(B,k);
   const lead=d=>Math.round(d)===0?'الطريقتين متساويتين':(d>0?NAME.b:NAME.a)+' تسبق بـ '+fmt(Math.abs(d))+' ريال';
-  $('repSub').textContent=(changed?'الأرقام حسب تعديلاتك على الحساب الأصلي':'الأرقام حسب الحساب الأصلي')+' · نسبة الإشغال المستهدفة '+S.occ+'% من الخطة'+(S.risk>0?' · مخاطرة الطريقة الثانية '+S.risk+'% سنويًا':'');
+  $('repSub').textContent=(changed?'الأرقام حسب تعديلاتك على الحساب الأصلي':'الأرقام حسب الحساب الأصلي')+' · الإشغال '+(S.mode==='bars'?'حسب شرايط الكروت':'حسب جدول الإيرادات')+(S.risk>0?' · مخاطرة الطريقة الثانية '+S.risk+'% سنويًا':'');
 
   // 1: الملخص
   let h=card('1. ملخص الأرقام','',T(hd+
@@ -628,10 +648,10 @@ function renderReport(R, changed){
   h+=card('2. أساس الدراسة','',`<ul class="notes">
     <li><b>النشاط:</b> مركز ضيافة أطفال في أبها، بطاقة قصوى ${fmt(P.cap)} طفل.</li>
     <li><b>الرسم:</b> ${fmt(P.fee)} ريال شهريًا للطفل شامل ضريبة القيمة المضافة ${P.vat}%.</li>
-    <li><b>خطة الإشغال:</b> السنة الأولى ${P.o11}% ثم ${P.o12}%، الثانية ${P.o21}% ثم ${P.o22}%، ومن الثالثة ${P.o31}% ثم ${P.o32}%. أول ${P.free} شهر من غير إيراد.</li>
+    <li><b>الإشغال:</b> ${S.mode==='bars' ? 'حسب شرايط الكروت: '+occText() : `حسب خطة الإيرادات: السنة الأولى ${P.o11}% ثم ${P.o12}%، الثانية ${P.o21}% ثم ${P.o22}%، ومن الثالثة ${P.o31}% ثم ${P.o32}%`}. أول ${P.free} شهر من غير إيراد.</li>
     <li><b>الطريقة الأولى:</b> مستثمر أجنبي 100%، ضريبة دخل ${P.tax}% من الربح.</li>
     <li><b>الطريقة الثانية:</b> الترخيص باسم سعودي عن طريق الجمعية، زكاة ${P.zakat}%، و${P.owner}% من الصافي لصاحب الترخيص.</li>
-    <li><b>الكوادر:</b> مديرة، حارس، عاملة، ومدرسة لكل ${P.ratio1} أطفال لحد ${P.upto} طفل وبعدها مدرسة لكل ${P.ratio2}. الرواتب بتزيد ${P.raise}% كل سنتين.</li></ul>`);
+    <li><b>الكوادر:</b> مديرة، حارس، عاملة، ومدرسة لكل ${P.ratio1} أطفال لحد ${P.upto} طفل وبعدها مدرسة لكل ${P.ratio2}. ${P.raise>0?'الرواتب بتزيد '+P.raise+'% كل سنتين':'الرواتب ثابتة من غير زيادة'}.</li></ul>`);
 
   // 3: رأس المال
   h+=card('3. رأس المال','بيتدفع مرة واحدة في البداية',T(hd+
@@ -671,7 +691,8 @@ function renderReport(R, changed){
   h+=card('8. اللي مش داخل في الحساب ومحتاج تأكيد','',`<ul class="notes">
     <li><b>أرقام تقديرية:</b> التسويق، المحاسب، الدفاع المدني والمكتب الهندسي، والاحتياطي مقابل خسائر.</li>
     <li><b>مش محسوب:</b> التأمين الطبي للموظفين، إقامة العاملة، أي زيادة في الإيجار أو رسم الطفل، وأي اشتراك خدمات سنوي فوق تجديد السجل.</li>
-    <li><b>الاتجاه:</b> الرواتب بتزيد كل سنتين والرسم ثابت، فالربح السنوي بينزل مع الوقت لو الرسم مزادش.</li>
+    <li><b>الاتجاه:</b> ${P.raise>0?'الرواتب بتزيد كل سنتين والرسم ثابت، فالربح السنوي بينزل مع الوقت لو الرسم مزادش.':'الرواتب ورسم الطفل ثابتين طول العشر سنين، فأي زيادة فعلية في الرواتب من غير زيادة في الرسم هتقلل الربح.'}</li>
+    <li><b>الاحتياطي:</b> ${P.resA<monthsOf('a').deficit||P.resB<monthsOf('b').deficit?'أقل من عجز الشهور الأولى المحسوب في بند 7 في طريقة واحدة على الأقل.':'يغطي عجز الشهور الأولى المحسوب في بند 7.'}</li>
     <li><b>مخاطرة الطريقة الثانية:</b> الترخيص باسم شخص تاني، فالأرباح معتمدة على استمرار الاتفاق. ${S.risk>0?'محسوب عليها احتمال انتهاء '+S.risk+'% سنويًا.':'مش محسوب عليها أي احتمال انتهاء في الأرقام دي.'}</li>
     <li><b>محتاج تأكيد رسمي:</b> أهلية المستثمر الأجنبي لترخيص النشاط من وزارة الموارد البشرية، إعفاءات الجمعية، وعقد التشغيل في الطريقة الثانية (مراجعة محامي بسبب نظام مكافحة التستر).</li>
     <li>باقي التفاصيل في صفحة الافتراضات.</li></ul>`);
@@ -685,18 +706,22 @@ function route(){ const h=location.hash.slice(1), pg=PAGES.includes(h)?h:'capita
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pg));
   render(); }
 function syncFilters(){ $('pA').classList.toggle('on',S.a); $('pB').classList.toggle('on',S.b);
-  $('pA').setAttribute('aria-pressed',S.a); $('pB').setAttribute('aria-pressed',S.b); $('occ').value=S.occ; $('risk').value=S.risk; }
+  $('pA').setAttribute('aria-pressed',S.a); $('pB').setAttribute('aria-pressed',S.b); $('risk').value=S.risk;
+  const bars=S.mode==='bars'; $('mPlan').classList.toggle('on',!bars); $('mBars').classList.toggle('on',bars);
+  $('mPlan').setAttribute('aria-pressed',!bars); $('mBars').setAttribute('aria-pressed',bars); }
 function setPath(p){ const o=p==='a'?'b':'a'; if(S[p]&&!S[o]) return; S[p]=!S[p]; syncFilters(); render(); }
 
-buildInputs(); fillInputs(); syncFilters();
+buildInputs(); fillInputs(); planAvg(); syncFilters();
 $('pA').onclick=()=>setPath('a'); $('pB').onclick=()=>setPath('b');
-$('occ').oninput=e=>{S.occ=+e.target.value; render();};
+$('mPlan').onclick=()=>{S.mode='plan'; planAvg(); syncFilters(); render();};
+$('mBars').onclick=()=>{S.mode='bars'; syncFilters(); render();};
+[1,2,3,4].forEach(i=>$('o'+i).oninput=e=>{S['o'+i]=+e.target.value; S.mode='bars'; syncFilters(); render();});
 $('risk').oninput=e=>{S.risk=+e.target.value; render();};
 document.addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.p; if(!k) return;
   const v=parseFloat(e.target.value); if(!isFinite(v)||v<0||(MIN1.includes(k)&&v<1)) return;
-  P[k]=v; fillInputs(e.target); save(); render(); });
+  P[k]=v; if(S.mode==='plan') planAvg(); fillInputs(e.target); save(); render(); });
 document.addEventListener('focusout',e=>{ const k=e.target.dataset&&e.target.dataset.p; if(k) e.target.value=P[k]; });
-document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{ Object.assign(P,PDEF); Object.assign(S,FDEF); fillInputs(); syncFilters(); save(); render(); });
+document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{ Object.assign(P,PDEF); Object.assign(S,FDEF); planAvg(); fillInputs(); syncFilters(); save(); render(); });
 addEventListener('hashchange',route);
 let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(render,120);});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);

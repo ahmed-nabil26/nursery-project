@@ -247,7 +247,7 @@ table.fit td.x .v{white-space:nowrap;display:inline-block;font-weight:700}
   <div class="bar"><div class="state" data-state></div><button class="reset" data-reset>استعادة القيم الأصلية</button></div>
   <div class="grid">
     <div class="card"><h3>أساس الإيراد</h3><div class="scroll"><table id="tRevIn"></table></div>
-      <div class="hint"><b>الشهر الأول بلا إيراد:</b> يُخصَّص لاستقبال طلبات التسجيل والتسويق، حتى يبدأ التشغيل بعدد من الأطفال لا بطفل واحد. تُدفع فيه الرواتب والمصاريف من دون مقبوضات.</div></div>
+      <div class="hint"><b>الشهر الأول بلا إيراد:</b> يُخصَّص لاستقبال طلبات التسجيل والتسويق، حتى يبدأ التشغيل بعدد من الأطفال لا بطفل واحد. يعمل فيه المديرة والعاملة فقط، وتُدفع رواتبهما والمصاريف من دون مقبوضات.</div></div>
     <div class="card"><h3>خطة الإشغال</h3><div class="sub">النسبة من الطاقة القصوى في كل نصف سنة، وعدد الأطفال المقابل لها</div><div class="scroll"><table id="tPlan"></table></div>
       <div class="hint" id="planNote"></div></div>
   </div>
@@ -263,7 +263,7 @@ table.fit td.x .v{white-space:nowrap;display:inline-block;font-weight:700}
     <h3>افتراضات توقيت السداد</h3>
     <ul class="notes">
       <li><b>قبل الافتتاح:</b> تُدفع بنود التجهيز وإيجار السنة الأولى كاملًا، ويبقى الاحتياطي رصيدًا نقديًا لبداية التشغيل.</li>
-      <li><b>الشهر الأول:</b> بلا أطفال وبلا مقبوضات، وتُدفع فيه رواتب الفريق كاملة. تُدفع فيه أيضًا رسوم الجمعية والمقابل المالي للعاملة عن السنة كلها مقدّمًا.</li>
+      <li><b>الشهر الأول:</b> بلا أطفال وبلا مقبوضات، ويعمل فيه المديرة والعاملة فقط؛ المعلمات والحارس يبدأون مع أول شهر تشغيل. تُدفع فيه أيضًا رسوم الجمعية والمقابل المالي للعاملة عن السنة كلها مقدّمًا.</li>
       <li><b>الرواتب والتأمينات والمصاريف الجارية:</b> تُدفع شهريًا. الإيجار لا يُدفع شهريًا لأنه مدفوع مقدّمًا.</li>
       <li><b>ضريبة القيمة المضافة:</b> تُسدَّد كل ربع سنة، في الشهر التالي لنهاية الربع (الأشهر 4 و7 و10). ضريبة الربع الرابع تُسدَّد في الشهر 13 خارج الجدول.</li>
       <li><b>ضريبة الدخل أو الزكاة ونصيب صاحب الترخيص:</b> تُسدَّد في الشهر 12.</li>
@@ -432,8 +432,9 @@ function yearCalc(path, y){
     const n = kidsOf(y,i), t = teachers(n);
     const m = 6 - (y===1&&i===0 ? Math.min(6,P.free) : 0);
     r.kids.push(n); r.gross += n*P.fee*m;
-    r.teach += t*P.teacher*f*6; r.mgrS += P.mgr*f*6; r.gw += (P.guard+P.worker)*f*6;
-    r.gosi += ((P.mgr+t*P.teacher+P.guard)*f*P.gosiS/100 + P.worker*f*P.gosiX/100)*6;
+    /* في الأشهر التي بلا أطفال يعمل المديرة والعاملة فقط؛ المعلمات والحارس من أول شهر تشغيل */
+    r.teach += t*P.teacher*f*m; r.mgrS += P.mgr*f*6; r.gw += (P.guard*m+P.worker*6)*f;
+    r.gosi += ((P.mgr*6+(t*P.teacher+P.guard)*m)*f*P.gosiS/100 + P.worker*6*f*P.gosiX/100);
   }
   r.sal = r.teach+r.mgrS+r.gw;
   r.vat = r.gross*P.vat/(100+P.vat); r.net = r.gross-r.vat;
@@ -456,7 +457,7 @@ function cashOf(path){
   const y1 = yearCalc(path,1), rows=[]; let bal = reserveOf(path), min=Infinity, minM=1, vatQ=0;
   for(let m=1;m<=12;m++){
     const i = m<=6?0:1, plan = kidsOf(1,i), n = m<=Math.min(6,P.free) ? 0 : plan, t = teachers(plan);
-    const staff = (P.mgr+t*P.teacher+P.guard)*(1+P.gosiS/100) + P.worker*(1+P.gosiX/100);
+    const staff = (P.mgr+(n?t*P.teacher+P.guard:0))*(1+P.gosiS/100) + P.worker*(1+P.gosiX/100);
     const gross = n*P.fee, vat = gross*P.vat/(100+P.vat);
     const op = gross-vat-staff-(opsYear()+P.levy+(path==='b'?P.assoc:0))/12;     // نتيجة التشغيل (يُحمَّل عليها نصيب الشهر من الإيجار والرسوم السنوية)
     const parts = {staff, ops:opsNoRent()/12, annual:0, vat:0, tax:0};
@@ -584,12 +585,12 @@ function buildInputs(){
   $('tFixed').innerHTML = `<tr><th>البند</th><th>القيمة</th><th>الدورية</th><th>الإجمالي في السنة الأولى</th><th>ملاحظة</th></tr>`+
     fx('الإيجار','rent','سنوي','السنة الأولى تُدفع مقدّمًا ضمن رأس المال')+fx('كهرباء ومياه وإنترنت','util','سنوي')+fx('مستلزمات ونظافة','supp','سنوي')+
     fx('صيانة وتجديد ألعاب','maint','سنوي')+fx('تسويق','mkt','سنوي','تقدير')+fx('محاسب وإقرارات','acct','سنوي','تقدير')+
-    fx('راتب المديرة','mgr','شهري')+fx('راتب الحارس','guard','شهري')+fx('راتب العاملة','worker','شهري','وافدة')+
+    fx('راتب المديرة','mgr','شهري')+fx('راتب الحارس','guard','شهري','يبدأ مع أول شهر تشغيل')+fx('راتب العاملة','worker','شهري','وافدة')+
     fx('المقابل المالي ورخصة عمل العاملة','levy','سنوي','يُدفع مقدّمًا')+fx('تجديد السجل','renew','سنوي','الاستثمار الأجنبي فقط، من السنة الثانية')+fx('رسوم الجمعية','assoc','سنوي','نموذج الجمعية فقط، تُدفع مقدّمًا')+
     `<tr class="sum"><td colspan="3">إجمالي السنة الأولى (الاستثمار الأجنبي / نموذج الجمعية)</td><td class="x" id="y_tot"></td><td></td></tr>`;
   const vr = (name,k,unit,note='') => `<tr><td>${name}</td><td>${inp(k)}</td><td class="mut">${unit}</td><td class="note">${note}</td></tr>`;
   $('tVar').innerHTML = `<tr><th>البند</th><th>القيمة</th><th>الوحدة</th><th>ملاحظة</th></tr>`+
-    vr('راتب المعلمة','teacher','ريال شهريًا')+vr('معلمة لكل','ratio1','طفل','حتى الحد التالي')+vr('الحد','upto','طفل')+vr('بعد الحد، معلمة لكل','ratio2','طفل')+
+    vr('راتب المعلمة','teacher','ريال شهريًا','تبدأ مع أول شهر تشغيل')+vr('معلمة لكل','ratio1','طفل','حتى الحد التالي')+vr('الحد','upto','طفل')+vr('بعد الحد، معلمة لكل','ratio2','طفل')+
     vr('التأمينات على السعوديين','gosiS','% من الراتب')+vr('التأمينات على الوافدين','gosiX','% من الراتب')+vr('زيادة الرواتب كل سنتين','raise','%','صفر = رواتب ثابتة')+
     vr('ضريبة القيمة المضافة على المبيعات','vat','%','الرسم شامل الضريبة')+vr('ضريبة الدخل','tax','% من الربح','الاستثمار الأجنبي فقط')+vr('الزكاة','zakat','% من الربح','نموذج الجمعية فقط')+
     vr('نصيب صاحب الترخيص','owner','% من الصافي','نموذج الجمعية فقط؛ حصتنا هي الباقي');
@@ -666,7 +667,7 @@ function render(){
     ['أهلية المستثمر الأجنبي لترخيص ضيافة الأطفال', 'مؤكَّدة هاتفيًا من وزارة الاستثمار، ولم تُؤكَّد بعد من وزارة الموارد البشرية المانحة لترخيص النشاط.', 'كل أرقام الاستثمار الأجنبي'],
     ['المعالجة الضريبية', `ضريبة دخل ${num(P.tax)}% في الاستثمار الأجنبي، وزكاة ${num(P.zakat)}% من صافي الربح (تبسيط) في نموذج الجمعية، وضريبة قيمة مضافة ${num(P.vat)}% والرسم شامل لها.`, 'صافي نصيبنا في النموذجين'],
     ['الاحتياطي المتبقي للتشغيل', `${fmt(P.resA)} ريال للاستثمار الأجنبي و${fmt(P.resB)} ريال لنموذج الجمعية.`, 'أدنى رصيد نقدي والتمويل الإضافي'],
-    ['الشهر الأول بلا أطفال', 'يُخصَّص للتسجيل والتسويق، وتُدفع فيه الرواتب كاملة.', 'السيولة وصافي السنة الأولى'],
+    ['الشهر الأول بلا أطفال', 'يُخصَّص للتسجيل والتسويق، ويعمل فيه المديرة والعاملة فقط.', 'السيولة وصافي السنة الأولى'],
     ['بنود تقديرية', 'التسويق، والمحاسب، والدفاع المدني والمكتب الهندسي.', 'رأس المال وصافي نصيبنا'],
     ['ثبات الرواتب والرسم والإيجار', P.raise>0?`الرواتب تزيد ${num(P.raise)}% كل سنتين والرسم ثابت.`:'لا زيادة في الرواتب ولا في رسم الطفل ولا في الإيجار طوال 10 سنوات.', 'صافي نصيبنا من السنة الثالثة']
   ];
@@ -695,9 +696,9 @@ function render(){
   $('o_civil').textContent = S.civilB ? fmt(P.civil) : '0 (قيد التحقق)';
   $('o_capA').textContent=fmt(capitalOf('a')); $('o_capB').textContent=fmt(capitalOf('b'));
   ['rent','util','supp','maint','mkt','acct','levy','assoc'].forEach(k=>$('y_'+k).textContent=fmt(P[k]));
-  ['mgr','guard','worker'].forEach(k=>$('y_'+k).textContent=fmt(P[k]*12));
+  const gm=12-Math.min(6,P.free); ['mgr','worker'].forEach(k=>$('y_'+k).textContent=fmt(P[k]*12)); $('y_guard').textContent=fmt(P.guard*gm);
   $('y_renew').textContent='0';
-  const fixY = opsYear()+(P.mgr+P.guard+P.worker)*12+P.levy;
+  const fixY = opsYear()+(P.mgr+P.worker)*12+P.guard*gm+P.levy;
   $('y_tot').textContent = fmt(fixY)+' / '+fmt(fixY+P.assoc);
   const tU=teachers(P.upto), tU1=teachers(P.upto+1);
   $('staffEx').innerHTML = `<b>مثال على قاعدة التوظيف:</b> عند ${fmt(P.upto)} طفلًا يلزم ${tU} معلمات، وعند ${fmt(P.upto+1)} طفلًا يلزم ${tU1}؛ أي أن الطفل رقم ${fmt(P.upto+1)} يضيف ${tU1-tU} معلمة بتكلفة شهرية ${fmt((tU1-tU)*P.teacher*(1+P.gosiS/100))} ريال شاملة التأمينات، وتكفي حتى ${fmt(P.upto+P.ratio2)} طفلًا.`;
@@ -799,7 +800,7 @@ function cashCard(p, c, sc, dotHtml){
   return `<div class="card"><div class="cap">${dotHtml}${nameOf(p)}</div><div class="hint">${status}</div>
     <div class="scroll"><table class="wide"><tr><th>الشهر</th><th>عدد الأطفال</th><th>نتيجة التشغيل</th><th>المقبوضات</th><th>المدفوعات النقدية</th><th>رصيد آخر الشهر</th><th>ملاحظة</th></tr>
     <tr class="grp"><td>قبل الافتتاح</td><td></td><td></td>${cell(c.capital)}${cell(c.pre)}${cell(c.open)}<td class="note">رأس المال ناقص التجهيز والإيجار المقدّم = الاحتياطي</td></tr>`+
-    c.rows.map(r=>{ const n=[]; if(r.kids===0) n.push('بلا أطفال: تسجيل وتسويق'); if(r.parts.annual>0) n.push('رسوم سنوية مقدّمة '+fmt(r.parts.annual));
+    c.rows.map(r=>{ const n=[]; if(r.kids===0) n.push('بلا أطفال: مديرة وعاملة فقط'); if(r.parts.annual>0) n.push('رسوم سنوية مقدّمة '+fmt(r.parts.annual));
       if(r.parts.vat>0) n.push('ضريبة القيمة المضافة للربع '+fmt(r.parts.vat)); if(r.parts.tax>0) n.push((p==='a'?'ضريبة الدخل ':'الزكاة ونصيب صاحب الترخيص ')+fmt(r.parts.tax));
       return `<tr><td>${r.m}</td><td>${r.kids}</td>${cell(r.op)}${cell(r.in)}${cell(r.out)}${cell(r.bal)}<td class="note">${n.join('، ')}</td></tr>`; }).join('')+
     `<tr class="sum"><td colspan="2">مجموع 12 شهرًا</td>${cell(c.rows.reduce((s,r)=>s+r.op,0))}${cell(c.rows.reduce((s,r)=>s+r.in,0))}${cell(c.rows.reduce((s,r)=>s+r.out,0))}${cell(c.end)}<td></td></tr></table></div>
